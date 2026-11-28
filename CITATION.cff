@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use the LOD-AM data model or vocabularies, please cite them as below."
+message: "If you use the LOD-AM data model or vocabularies, please cite them as below. Data model, documentation and data are licensed under CC BY 4.0, the code under MIT (see LICENSE)."
 type: software
 title: "LOD-AM knowledge graph: data model, vocabularies and checks"
 abstract: >-
@@ -15,9 +15,7 @@ authors:
     website: "https://lod-am.net/about/"
 repository-code: "https://github.com/LOD-AM/knowledge-graph"
 url: "https://lod-am.net/"
-license:
-  - CC-BY-4.0
-  - MIT
+license: CC-BY-4.0   # one licence only: Zenodo cannot read a list; the code is MIT (LICENSE)
 keywords:
   - Linked Open Data
   - archaeometallurgy
