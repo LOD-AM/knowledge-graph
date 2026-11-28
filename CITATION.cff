@@ -2,6 +2,9 @@ cff-version: 1.2.0
 message: "If you use the LOD-AM data model or vocabularies, please cite them as below. Data model, documentation and data are licensed under CC BY 4.0, the code under MIT (see LICENSE)."
 type: software
 title: "LOD-AM knowledge graph: data model, vocabularies and checks"
+# Concept DOI: always the latest release on Zenodo. Each release has its own version DOI
+# (1.0: 10.5281/zenodo.24636961); references inside LOD-AM use version DOIs.
+doi: 10.5281/zenodo.24636960
 abstract: >-
   Data model of LOD-AM (Linked Open Data for Ancient Metallurgy), a one-person
   research project on Linked Open Data for archaeometallurgy: modelling
