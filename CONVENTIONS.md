@@ -313,6 +313,21 @@ mardi:Q56805 a prov:SoftwareAgent .
   `https://portal.mardi4nfdi.de/entity/Q<n>` (prefix `mardi:`), only ids listed in
   [tools/mardi.tsv](tools/mardi.tsv), verified against the portal (`make verify-mardi`). R the
   software is `mardi:Q56805`, not `Q13519` (R the programming language).
+- **The archive of a run** (owner, LOD-AM/planning#54): every published run gets a GitHub release
+  from its tag `run-<uuid>`, and Zenodo archives it under a **version DOI**. The run record never
+  changes; once the DOI exists, LOD-AM/analyses adds `runs/<name>-<uuid>.archive.ttl` next to it,
+  linking each archived file to the archive with `dcterms:isPartOf` (as a chapter is part of its
+  book):
+  ```turtle
+  <https://github.com/LOD-AM/analyses/blob/run-<uuid>/results/summary.csv>
+      dcterms:isPartOf <https://doi.org/10.5281/zenodo.24636591> .       # the result
+  <https://github.com/LOD-AM/analyses/blob/<commit>/analyses/x/analysis.R>
+      dcterms:isPartOf <https://doi.org/10.5281/zenodo.24636591> .       # the code
+  <https://doi.org/10.5281/zenodo.24636591> a prov:Entity ;
+      rdfs:label "LOD-AM analyses, run <uuid>"@en .
+  ```
+  The GitHub IRIs resolve at once; the DOI is the lasting name. Only version DOIs, never the
+  concept DOI (which moves to the latest release).
 - Records stay CRM/AFO-typed: they are used as `prov:Entity` without being typed so, and
   `make check` checks PROV-O terms for existence, not their domains and ranges.
 
@@ -384,6 +399,7 @@ scheme `:topics`, concepts `:topic_<name>`), used to tag blog posts on lod-am.ne
 | input collection | `prov:wasDerivedFrom` | data release (version DOI) |
 | run | `prov:qualifiedAssociation` → `prov:hadPlan` | the code at a commit; MaRDI methods |
 | run | `prov:qualifiedAssociation` → `prov:agent` | the person; MaRDI software (`prov:SoftwareAgent`) |
+| result / code / query of a run | `dcterms:isPartOf` | its Zenodo archive (version DOI) |
 
 ## Modelling scope
 

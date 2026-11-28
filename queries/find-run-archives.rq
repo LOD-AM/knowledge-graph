@@ -1,0 +1,11 @@
+# The Zenodo archive of each file of a run (LOD-AM/planning#54): result, code and query files
+# of LOD-AM/analyses are dcterms:isPartOf the version DOI of the run's release.
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?file ?archive ?label WHERE {
+  ?file dcterms:isPartOf ?archive .
+  FILTER(STRSTARTS(STR(?file), "https://github.com/LOD-AM/analyses/blob/"))
+  OPTIONAL { ?archive rdfs:label ?label }
+}
+ORDER BY ?file

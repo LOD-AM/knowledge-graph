@@ -108,6 +108,12 @@ the version DOI of the website release on Zenodo plus the sha256 of its manifest
   properties (`P32`, `P33`) would need the run to be a `crm:E7_Activity`, which LOD-AM reserves
   for chemical and isotope analyses.
 
+- The archive of a run is linked afterwards (owner, 2026-11-27, LOD-AM/planning#54, option A):
+  the DOI exists only once Zenodo has archived the release, after the run record is written, and
+  run records never change. A separate file says that the run's files are `dcterms:isPartOf` the
+  version DOI, the property LOD-AM already uses for a chapter in its book. Reserving the DOI
+  beforehand (option B) would have needed a Zenodo token and upload code in the analyses.
+
 **Official**: https://www.w3.org/TR/prov-o/ (checked against `prov-o-20130430.ttl`)
 
 ---
