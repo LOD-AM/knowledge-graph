@@ -328,6 +328,17 @@ lodsh:ReleaseShape a sh:NodeShape ;
         sh:pattern "^[0-9a-f]{64}$" ;
         sh:message "A release carries the sha256 of its manifest (data/release-manifest.json of the website release) as dcterms:identifier." ] .
 
+# The archive of a run (planning#54): files of LOD-AM/analyses are part of a Zenodo version DOI.
+# (dcterms:isPartOf of chapters and articles is checked by the literature shapes.)
+lodsh:RunArchiveShape a sh:NodeShape ;
+    sh:target [ a sh:SPARQLTarget ; sh:select """
+        PREFIX dcterms: <http://purl.org/dc/terms/>
+        SELECT DISTINCT ?this WHERE { ?this dcterms:isPartOf ?archive .
+          FILTER(STRSTARTS(STR(?this), "https://github.com/LOD-AM/analyses/blob/")) }""" ] ;
+    sh:property [ sh:path dcterms:isPartOf ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+        sh:pattern "^https://doi[.]org/10[.]5281/zenodo[.][0-9]+$" ; sh:class prov:Entity ;
+        sh:message "A file of a run is part of one Zenodo archive: its version DOI (https://doi.org/10.5281/zenodo.<n>), a prov:Entity." ] .
+
 lodsh:RunIriShape a sh:NodeShape ;
     sh:target [ a sh:SPARQLTarget ; sh:select """
         SELECT DISTINCT ?this WHERE { ?this ?p ?o FILTER(REGEX(STR(?this), "^https://lod-am[.]net/id/run/[0-9a-f-]{36}$")) }""" ] ;
