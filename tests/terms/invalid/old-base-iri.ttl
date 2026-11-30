@@ -1,0 +1,7 @@
+@prefix crm:    <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+
+# The base IRI moved to w3id.org (LOD-AM/planning#53): https://lod-am.net/id/ is only
+# where the pages are served, never an identifier in the data.
+<https://lod-am.net/id/find/0d5b1c1e-7a2f-4e0b-9a51-2f3c4d5e6f70> a crm:E22_Human-Made_Object ;
+    rdfs:label "Old IRI"@en .
