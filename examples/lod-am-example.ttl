@@ -377,8 +377,8 @@ aat:300037058 a crm:E55_Type ;
 # result file. Methods and software are MaRDI items (tools/mardi.tsv). The release is the version DOI of the website release on Zenodo,
 # with the sha256 of the release's manifest (data/release-manifest.json there).
 # ILLUSTRATIVE: this run over the example's own records never ran; the commit in its
-# IRIs (000…) stands for a commit of LOD-AM/analyses. The first real run is
-# runs/arslantepe-royal-tomb-palace-hoard-6297f675-….ttl there (records of release 0.2.1);
+# IRIs (000…) stands for a commit of LOD-AM/analyses. A real run is
+# runs/arslantepe-royal-tomb-palace-hoard-de9c9cbc-….ttl there (records of release 0.2.2);
 # its archive link is at the end of this section.
 
 :run_example a prov:Activity ;
@@ -417,18 +417,18 @@ mardi:Q56805 a prov:SoftwareAgent .                      # R
 :fabian_fricke a foaf:Person ;
     foaf:name "Fabian Fricke" .
 
-# The archive of a run (planning#54), real: the first published run of LOD-AM/analyses,
+# The archive of a run (planning#54), real: run de9c9cbc of LOD-AM/analyses (its first run, 6297f675, was removed),
 # released from its tag and archived by Zenodo under a version DOI (checked on zenodo.org:
-# version DOI 10.5281/zenodo.24636591, concept DOI …590). Written by LOD-AM/analyses as
+# version DOI 10.5281/zenodo.24698189 of run de9c9cbc, concept DOI …590). Written by LOD-AM/analyses as
 # runs/<name>-<uuid>.archive.ttl; the run record itself never changes.
-<https://github.com/LOD-AM/analyses/blob/run-6297f675-1e83-40aa-893b-c878ed805a32/results/arslantepe-royal-tomb-palace-hoard/summary.csv>
-    dcterms:isPartOf <https://doi.org/10.5281/zenodo.24636591> .     # the result
-<https://github.com/LOD-AM/analyses/blob/4b3bb6c91a384297d528963112dbbcb6004896b9/analyses/arslantepe-royal-tomb-palace-hoard/analysis.R>
-    dcterms:isPartOf <https://doi.org/10.5281/zenodo.24636591> .     # the code
-<https://github.com/LOD-AM/analyses/blob/4b3bb6c91a384297d528963112dbbcb6004896b9/analyses/arslantepe-royal-tomb-palace-hoard/query.rq>
-    dcterms:isPartOf <https://doi.org/10.5281/zenodo.24636591> .     # the query
-<https://doi.org/10.5281/zenodo.24636591> a prov:Entity ;
-    rdfs:label "LOD-AM analyses, run 6297f675-1e83-40aa-893b-c878ed805a32"@en .
+<https://github.com/LOD-AM/analyses/blob/run-de9c9cbc-f67c-4592-8e8e-85e9195420fb/results/arslantepe-royal-tomb-palace-hoard/summary.csv>
+    dcterms:isPartOf <https://doi.org/10.5281/zenodo.24698189> .     # the result
+<https://github.com/LOD-AM/analyses/blob/6c413bdd0c2084350d2ba60ddefad51740da7815/analyses/arslantepe-royal-tomb-palace-hoard/analysis.R>
+    dcterms:isPartOf <https://doi.org/10.5281/zenodo.24698189> .     # the code
+<https://github.com/LOD-AM/analyses/blob/6c413bdd0c2084350d2ba60ddefad51740da7815/analyses/arslantepe-royal-tomb-palace-hoard/query.rq>
+    dcterms:isPartOf <https://doi.org/10.5281/zenodo.24698189> .     # the query
+<https://doi.org/10.5281/zenodo.24698189> a prov:Entity ;
+    rdfs:label "LOD-AM analyses, run de9c9cbc-f67c-4592-8e8e-85e9195420fb"@en .
 
 # ----------------------------------------------------------------------------
 # STATEMENTS (nanopublications, mirrored as published; CONVENTIONS.md "Statements")

@@ -10,7 +10,7 @@
 # schema:hasEvidence does not exist in schema.org 30.1 (evidence: cito:citesAsEvidence).
 <https://w3id.org/np/RAexample-invalid-fixture/statement> a schema:Statement ;
     rdf:value "Text."^^xsd:string ;
-    schema:hasEvidence <https://doi.org/10.5281/zenodo.24636591> .
+    schema:hasEvidence <https://doi.org/10.5281/zenodo.24698189> .
 <https://w3id.org/np/RAexample-invalid-fixture> npx:introduces <https://w3id.org/np/RAexample-invalid-fixture/statement> ;
     dcterms:created "2026-12-01T10:00:00Z"^^xsd:dateTime ;
     dcterms:creator <https://orcid.org/0000-0002-1825-0097> .

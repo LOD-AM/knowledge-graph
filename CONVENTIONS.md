@@ -323,10 +323,10 @@ mardi:Q56805 a prov:SoftwareAgent .
   book):
   ```turtle
   <https://github.com/LOD-AM/analyses/blob/run-<uuid>/results/summary.csv>
-      dcterms:isPartOf <https://doi.org/10.5281/zenodo.24636591> .       # the result
+      dcterms:isPartOf <https://doi.org/10.5281/zenodo.24698189> .       # the result
   <https://github.com/LOD-AM/analyses/blob/<commit>/analyses/x/analysis.R>
-      dcterms:isPartOf <https://doi.org/10.5281/zenodo.24636591> .       # the code
-  <https://doi.org/10.5281/zenodo.24636591> a prov:Entity ;
+      dcterms:isPartOf <https://doi.org/10.5281/zenodo.24698189> .       # the code
+  <https://doi.org/10.5281/zenodo.24698189> a prov:Entity ;
       rdfs:label "LOD-AM analyses, run <uuid>"@en .
   ```
   The GitHub IRIs resolve at once; the DOI is the lasting name. Only version DOIs, never the
@@ -345,7 +345,7 @@ it mirrors the owner's current statements as published, so they can be queried w
 <https://w3id.org/np/RA…/statement> a schema:Statement , sio:SIO_000284 ;   # optional subtype: hypothesis
     rdf:value "The statement as text."^^xsd:string ;                        # exactly one
     schema:about :ARSL31A ;                              # 0..n: what it is about (LOD-AM IRIs, w3id)
-    cito:citesAsEvidence <https://doi.org/10.5281/zenodo.24636591> ;   # 0..n: evidence (a run's version DOI)
+    cito:citesAsEvidence <https://doi.org/10.5281/zenodo.24698189> ;   # 0..n: evidence (a run's version DOI)
     cito:disagreesWith <https://w3id.org/np/RA…/statement> ;           # 0..1 stance toward another statement
     as:inReplyTo <https://w3id.org/np/RA…/statement> .                 # 0..1 reply
 
