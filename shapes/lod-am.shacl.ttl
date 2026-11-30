@@ -21,7 +21,7 @@
 @prefix foaf:    <http://xmlns.com/foaf/0.1/> .
 @prefix prov:    <http://www.w3.org/ns/prov#> .
 @prefix lodsh:   <https://lod-am.net/shapes/> .
-@prefix :        <https://lod-am.net/id/> .
+@prefix :        <https://w3id.org/lod-am/id/> .
 
 # --- Every local resource is typed -----------------------------------------
 lodsh:LocalResourceShape a sh:NodeShape ;
@@ -29,10 +29,10 @@ lodsh:LocalResourceShape a sh:NodeShape ;
         sh:select """
             SELECT DISTINCT ?this WHERE {
               { ?this ?p ?o } UNION { ?s ?p ?this }
-              FILTER(isIRI(?this) && STRSTARTS(STR(?this), "https://lod-am.net/id/"))
+              FILTER(isIRI(?this) && STRSTARTS(STR(?this), "https://w3id.org/lod-am/id/"))
             }""" ] ;
     sh:property [ sh:path rdf:type ; sh:minCount 1 ;
-        sh:message "Every https://lod-am.net/id/ resource needs at least one rdf:type." ] .
+        sh:message "Every https://w3id.org/lod-am/id/ resource needs at least one rdf:type." ] .
 
 # --- Labels on main resources (#12) -------------------------------------------
 # Objects, features, sites, samples, analyses, groups and analysis runs carry a language-tagged
@@ -91,13 +91,13 @@ lodsh:TypologyOnlyLocalShape a sh:NodeShape ;
             PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
             SELECT $this ?value WHERE {
               $this crm:P2_has_type ?t , ?value .
-              ?t skos:inScheme <https://lod-am.net/id/typology> .
+              ?t skos:inScheme <https://w3id.org/lod-am/id/typology> .
               FILTER(STRSTARTS(STR(?value), "http://vocab.getty.edu/aat/")) }""" ] .
 
 lodsh:TypologyConceptShape a sh:NodeShape ;
     sh:target [ a sh:SPARQLTarget ; sh:select """
         PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
-        SELECT ?this WHERE { ?this skos:inScheme <https://lod-am.net/id/typology> }""" ] ;
+        SELECT ?this WHERE { ?this skos:inScheme <https://w3id.org/lod-am/id/typology> }""" ] ;
     sh:or ( [ sh:path skos:broader ; sh:minCount 1 ] [ sh:path skos:topConceptOf ; sh:minCount 1 ] ) ;
     sh:message "A typology concept has a broader concept, or is a top concept (class) of the typology." .
 
@@ -116,7 +116,7 @@ lodsh:LocalTypeMatchShape a sh:NodeShape ;
     sh:target [ a sh:SPARQLTarget ; sh:select """
         PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
         SELECT DISTINCT ?this WHERE { ?this skos:closeMatch|skos:broadMatch ?m .
-          FILTER NOT EXISTS { ?this skos:inScheme <https://lod-am.net/id/topics> } }""" ] ;
+          FILTER NOT EXISTS { ?this skos:inScheme <https://w3id.org/lod-am/id/topics> } }""" ] ;
     sh:property [ sh:path [ sh:alternativePath ( skos:closeMatch skos:broadMatch ) ] ; sh:nodeKind sh:IRI ;
         sh:pattern "^http://vocab[.]getty[.]edu/aat/[0-9]+$" ;
         sh:message "Local types match AAT concepts: skos:closeMatch / skos:broadMatch → http://vocab.getty.edu/aat/<id> (#7)." ] .
@@ -204,8 +204,8 @@ lodsh:ChronologySystemShape a sh:NodeShape ;
         PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
         SELECT DISTINCT ?this WHERE {
           { ?phase a crm:E4_Period ; skos:inScheme ?this .
-            FILTER(STRSTARTS(STR(?phase), "https://lod-am.net/id/")) }
-          UNION { ?this ?p ?o FILTER(REGEX(STR(?this), "^https://lod-am[.]net/id/chronology/[0-9a-f-]{36}$")) } }""" ] ;
+            FILTER(STRSTARTS(STR(?phase), "https://w3id.org/lod-am/id/")) }
+          UNION { ?this ?p ?o FILTER(REGEX(STR(?this), "^https://w3id[.]org/lod-am/id/chronology/[0-9a-f-]{36}$")) } }""" ] ;
     sh:property [ sh:path dcterms:source ; sh:minCount 1 ; sh:maxCount 1 ; sh:class crm:E31_Document ;
         sh:message "A chronology system (the scheme of the phases) names its source publication with exactly one dcterms:source (a crm:E31_Document)." ] .
 
@@ -315,7 +315,7 @@ lodsh:SoftwareAssociationShape a sh:NodeShape ;
 lodsh:RunInputShape a sh:NodeShape ;
     sh:targetClass prov:Collection ;
     sh:property [ sh:path prov:hadMember ; sh:minCount 1 ; sh:nodeKind sh:IRI ;
-        sh:pattern "^https://lod-am[.]net/id/" ;
+        sh:pattern "^https://w3id[.]org/lod-am/id/" ;
         sh:message "The input collection lists every analysed LOD-AM record (prov:hadMember)." ] ;
     sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
         sh:pattern "^https://doi[.]org/10[.]5281/zenodo[.][0-9]+$" ; sh:node lodsh:ReleaseShape ;
@@ -341,50 +341,50 @@ lodsh:RunArchiveShape a sh:NodeShape ;
 
 lodsh:RunIriShape a sh:NodeShape ;
     sh:target [ a sh:SPARQLTarget ; sh:select """
-        SELECT DISTINCT ?this WHERE { ?this ?p ?o FILTER(REGEX(STR(?this), "^https://lod-am[.]net/id/run/[0-9a-f-]{36}$")) }""" ] ;
+        SELECT DISTINCT ?this WHERE { ?this ?p ?o FILTER(REGEX(STR(?this), "^https://w3id[.]org/lod-am/id/run/[0-9a-f-]{36}$")) }""" ] ;
     sh:class prov:Activity ; sh:message "IRIs /id/run/<uuid> are prov:Activity (analysis runs)." .
 
 # --- IRIs of converted data (#20) ----------------------------------------------
-# Converted records: https://lod-am.net/id/<kind>/<id_uuid>, helper nodes .../<id_uuid>/<role>.
+# Converted records: https://w3id.org/lod-am/id/<kind>/<id_uuid>, helper nodes .../<id_uuid>/<role>.
 # The kind in the path must match the class.
 lodsh:ConvertedIriShape a sh:NodeShape ;
     sh:target [ a sh:SPARQLTarget ;
         sh:select """
             SELECT DISTINCT ?this WHERE {
               { ?this ?p ?o } UNION { ?s ?p ?this }
-              FILTER(isIRI(?this) && REGEX(STR(?this), "^https://lod-am[.]net/id/(site|feature|find|analysis|period|culture|chronology|type|region|lab|person|journal|run)/"))
+              FILTER(isIRI(?this) && REGEX(STR(?this), "^https://w3id[.]org/lod-am/id/(site|feature|find|analysis|period|culture|chronology|type|region|lab|person|journal|run)/"))
             }""" ] ;
     sh:sparql [ a sh:SPARQLConstraint ;
-        sh:message "Converted IRIs are https://lod-am.net/id/<kind>/<uuid> or .../<uuid>/<role> (lower-case uuid, role in snake_case), #20." ;
+        sh:message "Converted IRIs are https://w3id.org/lod-am/id/<kind>/<uuid> or .../<uuid>/<role> (lower-case uuid, role in snake_case), #20." ;
         sh:select """
             SELECT $this WHERE {
-              FILTER(!REGEX(STR($this), "^https://lod-am[.]net/id/[a-z]+/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(/[a-z0-9_]+)?$"))
+              FILTER(!REGEX(STR($this), "^https://w3id[.]org/lod-am/id/[a-z]+/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(/[a-z0-9_]+)?$"))
             }""" ] .
 
 lodsh:SiteIriShape a sh:NodeShape ;
     sh:target [ a sh:SPARQLTarget ; sh:select """
-        SELECT DISTINCT ?this WHERE { ?this ?p ?o FILTER(REGEX(STR(?this), "^https://lod-am[.]net/id/site/[0-9a-f-]{36}$")) }""" ] ;
+        SELECT DISTINCT ?this WHERE { ?this ?p ?o FILTER(REGEX(STR(?this), "^https://w3id[.]org/lod-am/id/site/[0-9a-f-]{36}$")) }""" ] ;
     sh:class crm:E27_Site ; sh:message "IRIs /id/site/<uuid> are crm:E27_Site (#20)." .
 
 lodsh:FeatureIriShape a sh:NodeShape ;
     sh:target [ a sh:SPARQLTarget ; sh:select """
-        SELECT DISTINCT ?this WHERE { ?this ?p ?o FILTER(REGEX(STR(?this), "^https://lod-am[.]net/id/feature/[0-9a-f-]{36}$")) }""" ] ;
+        SELECT DISTINCT ?this WHERE { ?this ?p ?o FILTER(REGEX(STR(?this), "^https://w3id[.]org/lod-am/id/feature/[0-9a-f-]{36}$")) }""" ] ;
     sh:class crm:E25_Human-Made_Feature ; sh:message "IRIs /id/feature/<uuid> are crm:E25_Human-Made_Feature (#20)." .
 
 lodsh:FindIriShape a sh:NodeShape ;
     sh:target [ a sh:SPARQLTarget ; sh:select """
-        SELECT DISTINCT ?this WHERE { ?this ?p ?o FILTER(REGEX(STR(?this), "^https://lod-am[.]net/id/find/[0-9a-f-]{36}$")) }""" ] ;
+        SELECT DISTINCT ?this WHERE { ?this ?p ?o FILTER(REGEX(STR(?this), "^https://w3id[.]org/lod-am/id/find/[0-9a-f-]{36}$")) }""" ] ;
     sh:class crm:E22_Human-Made_Object ; sh:message "IRIs /id/find/<uuid> are crm:E22_Human-Made_Object (#20)." .
 
 lodsh:AnalysisIriShape a sh:NodeShape ;
     sh:target [ a sh:SPARQLTarget ; sh:select """
-        SELECT DISTINCT ?this WHERE { ?this ?p ?o FILTER(REGEX(STR(?this), "^https://lod-am[.]net/id/analysis/[0-9a-f-]{36}$")) }""" ] ;
+        SELECT DISTINCT ?this WHERE { ?this ?p ?o FILTER(REGEX(STR(?this), "^https://w3id[.]org/lod-am/id/analysis/[0-9a-f-]{36}$")) }""" ] ;
     sh:class crm:E7_Activity ; sh:message "IRIs /id/analysis/<uuid> are crm:E7_Activity (#20)." .
 
 lodsh:TopicShape a sh:NodeShape ;
     sh:target [ a sh:SPARQLTarget ; sh:select """
         PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
-        SELECT ?this WHERE { ?this skos:inScheme <https://lod-am.net/id/topics> }""" ] ;
+        SELECT ?this WHERE { ?this skos:inScheme <https://w3id.org/lod-am/id/topics> }""" ] ;
     sh:property [ sh:path skos:prefLabel ; sh:minCount 1 ;
         sh:message "A topic needs a skos:prefLabel." ] ;
     sh:property [ sh:path [ sh:alternativePath ( skos:exactMatch skos:closeMatch skos:broadMatch ) ] ;

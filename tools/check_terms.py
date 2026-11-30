@@ -36,8 +36,8 @@ PROV = "http://www.w3.org/ns/prov#"
 FORBIDDEN = {
     "http://www.allotrope.org/": "not an Allotrope namespace; use http://purl.allotrope.org/ontologies/{result,material,process,property}#",
     "http://vocab.getty.edu/page/": "HTML page IRI; use the concept IRI http://vocab.getty.edu/aat/<id>",
-    "http://example.org/": "placeholder IRI; use https://lod-am.net/id/",
-    "http://base/": "placeholder IRI; use https://lod-am.net/id/",
+    "http://example.org/": "placeholder IRI; use https://w3id.org/lod-am/id/",
+    "http://base/": "placeholder IRI; use https://w3id.org/lod-am/id/",
     "http://data.ordnancesurvey.co.uk/ontology/geometry/": "osgeo: geometry; use GeoSPARQL geo:hasGeometry / geo:asWKT",
 }
 

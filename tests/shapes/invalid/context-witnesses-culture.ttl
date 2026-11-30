@@ -1,6 +1,6 @@
 # Must FAIL validation: a context witnesses a culture (a period with phases) instead of the
 # phase; a phase in two cultures; a culture link stated only one way (LOD-AM/ingest#17).
-@prefix :     <https://lod-am.net/id/> .
+@prefix :     <https://w3id.org/lod-am/id/> .
 @prefix crm:  <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 

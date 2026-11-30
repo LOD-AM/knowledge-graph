@@ -30,7 +30,7 @@ environment "LOD-AM" allows these hosts, and its setup script runs
   (portal.mardi4nfdi.de). PROV-O is checked against `.cache/prov-o-20130430.ttl`.
 - CIDOC CRM is **7.1.3**: `E22_Human-Made_Object`, no `P71_is_listed_in`,
   `P41_classified` goes from E17 to the object.
-- Base IRI `https://lod-am.net/id/`, prefixes only from `tools/prefixes.ttl`.
+- Base IRI `https://w3id.org/lod-am/id/`, prefixes only from `tools/prefixes.ttl`.
 - Don't commit external ontology/vocabulary dumps (`.cache/` is gitignored).
 - A modelling change = `CONVENTIONS.md` + `shapes/` + `examples/` + expected
   query results in one PR. Rationale changes go in `docs/decisions/`.
@@ -47,7 +47,7 @@ environment "LOD-AM" allows these hosts, and its setup script runs
 `data/` generated RDF · `converter/` Node (CommonJS, no deps) ·
 `tools/` Python checks · `docs/decisions/` why · `ontologies/`, `vocabularies/` usage notes
 
-## Where to resume (state 2026-11-26)
+## Where to resume (state 2026-11-30)
 - Decided and implemented: #1 mass fraction, #2 sampling event (CRMsci 3.2), #3 AFO
   class on samples only, #4 Pleiades as E42 identifier, #5 `P8i_witnessed`, #6 CRMarchaeo
   2.1.1 (`AP21i_is_contained_in`, features also A2), #8 GeoSPARQL, #12 labels on main
@@ -61,6 +61,8 @@ environment "LOD-AM" allows these hosts, and its setup script runs
   website (#32), only reported numbers as identifiers of finds and analyses, analysis remarks as
   `P3_has_note` (#35). The ontology downloads are checked against `tools/ontologies.sha256`
   (FaBiO comes from `…/current/`: a change upstream now fails `make fetch` instead of changing the checks).
+- Base IRI on w3id.org (planning#53, live redirect since 2026-11-30): `https://w3id.org/lod-am/id/`, forwarded
+  1:1 to `lod-am.net`; old `lod-am.net/id/` IRIs fail `make check`. Registration files: `docs/w3id/lod-am/`.
 - Known gaps: the Getty SPARQL
   endpoint is sometimes degraded (the converter then refuses to write).
 
@@ -81,7 +83,7 @@ LOD-AM = Linked Open Data for Ancient Metallurgy, a one-person research project 
 - `LOD-AM/ontologies`, `vocabularies`, `converter`: **superseded** by knowledge-graph; don't edit.
 
 Rules for every repo:
-- Base IRI `https://lod-am.net/id/`; CIDOC CRM **7.1.3**. Don't restate modelling rules elsewhere; link to knowledge-graph `CONVENTIONS.md`.
+- Base IRI `https://w3id.org/lod-am/id/`; CIDOC CRM **7.1.3**. Don't restate modelling rules elsewhere; link to knowledge-graph `CONVENTIONS.md`.
 - Work on a branch and open a PR to `main`; never push to `main`. Create issues, PRs or comments only when asked.
 - Domain/modelling decisions belong to the owner: raise them as `LOD-AM/planning` issues (label `modelling`) instead of deciding silently.
 - Never commit secrets (passwords, SMTP credentials, `.env`, `shiro.ini`).

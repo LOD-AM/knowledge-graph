@@ -1,6 +1,6 @@
 # Must FAIL make check: the original example (only the ':' prefix added).
 # Nonexistent CRM 7.1.3 / AFO / FaBiO terms and domain/range errors.
-@prefix : <https://lod-am.net/id/> .
+@prefix : <https://w3id.org/lod-am/id/> .
 @prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix fabio: <http://purl.org/spar/fabio/> .
 @prefix afo: <http://www.allotrope.org/ontologies/result#> .

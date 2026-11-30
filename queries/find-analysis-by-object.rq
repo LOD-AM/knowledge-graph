@@ -4,7 +4,7 @@
 # afx:has-output the measurements; a measurement afx:quantifies one element.
 # Upper limits ("< 0.001 %") are returned in ?max with an empty ?value; "not detected"
 # (#21) in ?status with both empty.
-PREFIX :       <https://lod-am.net/id/>
+PREFIX :       <https://w3id.org/lod-am/id/>
 PREFIX crm:    <http://www.cidoc-crm.org/cidoc-crm/>
 PREFIX crmsci: <http://www.cidoc-crm.org/extensions/crmsci/>
 PREFIX afx:    <http://purl.allotrope.org/ontologies/property#>

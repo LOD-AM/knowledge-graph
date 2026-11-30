@@ -1,4 +1,4 @@
-@prefix :       <https://lod-am.net/id/> .
+@prefix :       <https://w3id.org/lod-am/id/> .
 @prefix crm:    <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix prov:   <http://www.w3.org/ns/prov#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
