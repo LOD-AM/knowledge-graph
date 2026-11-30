@@ -1,0 +1,16 @@
+@prefix :       <https://w3id.org/lod-am/id/> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
+@prefix cito:   <http://purl.org/spar/cito/> .
+@prefix npx:    <http://purl.org/nanopub/x/> .
+
+# CC BY 4.0 only (owner, 2026-11-30): a statement published under CC0 is not mirrored.
+<https://w3id.org/np/RAexample-invalid-fixture/statement> a schema:Statement ;
+    rdf:value "Text."^^xsd:string .
+<https://w3id.org/np/RAexample-invalid-fixture> npx:introduces <https://w3id.org/np/RAexample-invalid-fixture/statement> ;
+    dcterms:created "2026-12-01T10:00:00Z"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0000-0002-1825-0097> ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> .

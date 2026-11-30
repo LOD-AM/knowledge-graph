@@ -12,4 +12,5 @@
     rdf:value "Text."^^xsd:string .
 <https://w3id.org/np/RAexample-invalid-fixture> npx:introduces :statement_1 ;
     dcterms:created "2026-12-01T10:00:00Z"^^xsd:dateTime ;
-    dcterms:creator <https://orcid.org/0000-0002-1825-0097> .
+    dcterms:creator <https://orcid.org/0000-0002-1825-0097> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> .

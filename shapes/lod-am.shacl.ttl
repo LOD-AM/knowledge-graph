@@ -373,7 +373,10 @@ lodsh:StatementShape a sh:NodeShape ;
 lodsh:NanopublicationShape a sh:NodeShape ;
     sh:pattern "^https://w3id[.]org/np/RA[A-Za-z0-9_-]+$" ;
     sh:property [ sh:path dcterms:created ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
-    sh:property [ sh:path dcterms:creator ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .
+    sh:property [ sh:path dcterms:creator ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path dcterms:license ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:hasValue <https://creativecommons.org/licenses/by/4.0/> ;
+        sh:message "The owner's statements are published under CC BY 4.0 (owner, 2026-11-30); the mirror takes no other." ] .
 
 # --- IRIs of converted data (#20) ----------------------------------------------
 # Converted records: https://w3id.org/lod-am/id/<kind>/<id_uuid>, helper nodes .../<id_uuid>/<role>.

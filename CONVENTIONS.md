@@ -353,12 +353,15 @@ it mirrors the owner's current statements as published, so they can be queried w
 <https://w3id.org/np/RA…> npx:introduces <https://w3id.org/np/RA…/statement> ;
     dcterms:created "2026-12-01T10:00:00Z"^^xsd:dateTime ;
     dcterms:creator <https://orcid.org/…> ;              # the owner's ORCID iD
-    dcterms:license <https://creativecommons.org/…> .
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> .   # CC BY 4.0 (owner, 2026-11-30)
 ```
 - **IRIs**: the nanopublication `https://w3id.org/np/<RA…>` and its statement `…/statement` stay theirs;
   `schema:about` and the evidence use LOD-AM's w3id IRIs for records and the **version DOIs** of runs
   (LOD-AM/analyses) and data releases (owner, 2026-11-28). Statements are written only after the
   w3id switch (#53), so they carry the final IRIs.
+- **Licence**: CC BY 4.0, like the rest of LOD-AM (owner, 2026-11-30; chosen in Nanodash's publication
+  info before publishing, since a nanopublication can't be changed afterwards). The mirror only takes
+  statements under it.
 - **Terms**, as the template uses them (all checked by `make check`): `schema:Statement`, `schema:about`
   (schema.org 30.1); the optional subtypes `sio:SIO_000259` argument, `sio:SIO_000284` hypothesis,
   `sio:SIO_001394` evidence (SIO 1.62); `cito:citesAsEvidence` and the stances (43 CiTO properties, e.g.
