@@ -1,5 +1,5 @@
 # The phases of a culture, with their chronology system and dates (LOD-AM/ingest#17).
-PREFIX :     <https://lod-am.net/id/>
+PREFIX :     <https://w3id.org/lod-am/id/>
 PREFIX crm:  <http://www.cidoc-crm.org/cidoc-crm/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>

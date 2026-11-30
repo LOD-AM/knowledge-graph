@@ -37,3 +37,20 @@ and type_id … take into consideration, that we want to get them into PeriodO l
   publication): PeriodO groups period definitions in one collection per source, so each
   chronology system can become one PeriodO collection, and the phase IRIs can later point to
   (or be replaced by) PeriodO ARKs.
+
+## Base IRI on w3id.org (2026-11-27, LOD-AM/planning#53)
+
+Decided by the owner, all five points as proposed. Registered as perma-id/w3id.org#7325
+(files in [docs/w3id/lod-am/](../w3id/lod-am/)); the redirect works since 2026-11-30.
+- **Full switch:** every IRI LOD-AM mints is `https://w3id.org/lod-am/id/…`. The IRIs should
+  outlive the domain and the server: if `lod-am.net` lapses or the hosting moves, only the
+  redirect at w3id changes, not the data. An alias that merely forwards to `lod-am.net` IRIs
+  was not chosen, because the data would still name `lod-am.net`.
+- **Path `w3id.org/lod-am/`, `/id/` kept:** w3id forwards every path 1:1 (302) to
+  `https://lod-am.net/<path>`, where the web server answers by content negotiation as
+  before. Later paths (data dumps, vocabularies) follow the same rule.
+- **No `owl:sameAs` to the old `lod-am.net/id/…` IRIs:** only one publication was public, and
+  the old IRIs keep resolving, because they are where the pages are served. `make check`
+  rejects them as identifiers.
+- **Graph names in the triplestore stay** on `lod-am.net`: they are internal.
+- Not moved: the shapes namespace `https://lod-am.net/shapes/` (names of SHACL shapes, not data).

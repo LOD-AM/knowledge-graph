@@ -18,7 +18,7 @@ the other SPAR ontologies. `make check` rejects FaBiO terms that don't exist.
 > `fabio:hasAuthor`, `fabio:hasPublicationDate`, `fabio:hasDOI`,
 > `fabio:hasPageStart/End` and `fabio:Person` **do not exist** in FaBiO.
 
-Legacy literature without a DOI gets a local IRI `https://lod-am.net/id/pub/<citation-key>`.
+Legacy literature without a DOI gets a local IRI `https://w3id.org/lod-am/id/pub/<citation-key>`.
 
 ## Linking to archaeological data
 Objects, types and analyses point to the publication with

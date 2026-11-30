@@ -4,7 +4,7 @@
 # records; the collection prov:wasDerivedFrom the release; the code is the prov:hadPlan
 # of the run's prov:qualifiedAssociation that is a file of LOD-AM/analyses (the other plans
 # are MaRDI methods).
-PREFIX :     <https://lod-am.net/id/>
+PREFIX :     <https://w3id.org/lod-am/id/>
 PREFIX prov: <http://www.w3.org/ns/prov#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 

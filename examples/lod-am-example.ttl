@@ -1,4 +1,4 @@
-@prefix :          <https://lod-am.net/id/> .
+@prefix :          <https://w3id.org/lod-am/id/> .
 @prefix crm:       <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix crmarchaeo: <http://www.cidoc-crm.org/extensions/crmarchaeo/> .
 @prefix crmsci:    <http://www.cidoc-crm.org/extensions/crmsci/> .
@@ -193,7 +193,7 @@ aat:300037118 a crm:E55_Type ;
 # in its chronology system and part of its culture. Values as in the database.
 :arslantepe_periods a skos:ConceptScheme ;
     skos:prefLabel "Arslantepe periods"@en, "Arslantepe Stufen"@de ;
-    dcterms:source <https://lod-am.net/id/pub/vignola2019changes> .   # source of the chronology (owner, 2026-11-19)
+    dcterms:source <https://w3id.org/lod-am/id/pub/vignola2019changes> .   # source of the chronology (owner, 2026-11-19)
 
 :Arslantepe_VIA a crm:E4_Period ;
     rdfs:label "Arslantepe VIA"@en, "Arslantepe VIA"@de ;
@@ -451,7 +451,7 @@ mardi:Q56805 a prov:SoftwareAgent .                      # R
 
 # The source of a chronology system (dcterms:source above). No DOI, so the IRI is
 # /id/pub/<citation key>. Values as in the owner's public Zotero group; co-authors left out here.
-<https://lod-am.net/id/pub/vignola2019changes> a fabio:JournalArticle, crm:E31_Document ;
+<https://w3id.org/lod-am/id/pub/vignola2019changes> a fabio:JournalArticle, crm:E31_Document ;
     dcterms:title "Changes in the Near Eastern chronology between the 5th and the 3rd millennium BC: New AMS 14C dates from Arslantepe (Turkey)" ;
     fabio:hasPublicationYear "2019"^^xsd:gYear ;
     dcterms:identifier "vignola2019changes" ;
@@ -470,16 +470,16 @@ mardi:Q56805 a prov:SoftwareAgent .                      # R
 
 # A book chapter and its book (Zotero: bookSection; LOD-AM/ingest#12). Values as in the
 # owner's public Zotero group; authors left out here.
-<https://lod-am.net/id/pub/CourcierEtAl2017> a fabio:BookChapter, crm:E31_Document ;
+<https://w3id.org/lod-am/id/pub/CourcierEtAl2017> a fabio:BookChapter, crm:E31_Document ;
     dcterms:title "Metallurgy Developments in Azerbaijan from the Neolithic to the Early Bronze Age: Recent archaeometallurgical research in the middle Kura River valley" ;
     dcterms:identifier "CourcierEtAl2017" ;                 # citation key
     fabio:hasPublicationYear "2017"^^xsd:gYear ;
     prism:startingPage "525" ;
     prism:endingPage "541" ;
     dcterms:publisher "Brepols" ;
-    dcterms:isPartOf <https://lod-am.net/id/pub/CourcierEtAl2017/book> .
+    dcterms:isPartOf <https://w3id.org/lod-am/id/pub/CourcierEtAl2017/book> .
 
-<https://lod-am.net/id/pub/CourcierEtAl2017/book> a fabio:Book, crm:E31_Document ;
+<https://w3id.org/lod-am/id/pub/CourcierEtAl2017/book> a fabio:Book, crm:E31_Document ;
     dcterms:title "Subartu XXXVIII - At the Northern Frontier of Near Eastern Archaeology: Recent research on Caucasia and Anatolia in the Bronse age" ;
     fabio:hasPublicationYear "2017"^^xsd:gYear .
 

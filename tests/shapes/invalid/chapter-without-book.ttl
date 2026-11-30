@@ -1,6 +1,6 @@
 # Must FAIL validation: a book chapter that is part of a journal, a book without a title,
 # and an editor that is a string (LOD-AM/ingest#12).
-@prefix :        <https://lod-am.net/id/> .
+@prefix :        <https://w3id.org/lod-am/id/> .
 @prefix crm:     <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix fabio:   <http://purl.org/spar/fabio/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .

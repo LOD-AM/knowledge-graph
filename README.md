@@ -2,7 +2,7 @@
 
 **Data model, controlled vocabularies, converters and example data for the
 Linked Open Data for Ancient Metallurgy (LOD-AM) knowledge graph.**
-Website: https://lod-am.net · Base IRI: `https://lod-am.net/id/`
+Website: https://lod-am.net · Base IRI: `https://w3id.org/lod-am/id/`
 
 This repository merges the former `LOD-AM/ontologies`, `LOD-AM/vocabularies`
 and `LOD-AM/converter` repositories, with their full history.

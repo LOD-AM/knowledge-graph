@@ -1,5 +1,5 @@
 # Must FAIL validation: a :not_detected measurement that also has a value (#21).
-@prefix :      <https://lod-am.net/id/> .
+@prefix :      <https://w3id.org/lod-am/id/> .
 @prefix crm:   <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix afr:   <http://purl.allotrope.org/ontologies/result#> .
 @prefix afx:   <http://purl.allotrope.org/ontologies/property#> .

@@ -19,14 +19,17 @@ shapes in the same PR. *Why* we chose each ontology/vocabulary is in
 
 ## IRIs
 
-- **Base IRI** for everything LOD-AM mints: `https://lod-am.net/id/` (prefix `:`).
+- **Base IRI** for everything LOD-AM mints: `https://w3id.org/lod-am/id/` (prefix `:`).
+  It is a persistent identifier (w3id.org, LOD-AM/planning#53): w3id forwards every path 1:1 to
+  `https://lod-am.net/…`, where the pages, Turtle and JSON-LD are served. `https://lod-am.net/id/…`
+  is only that location, never an identifier in the data (`make check` rejects it).
 - Local names: `snake_case`, ASCII only, derived from the source
   (e.g. `:spearhead_1`, `:sample_ARSL31A`). Parts: `<parent>_<part>`
   (`:spearhead_1_blade`). Helper nodes: `<parent>_<role>`
   (`:spearhead_1_id`, `:assign_spearhead_1_type`, `:p03wskdnzgc_TIME_SPAN`).
 - Publications without a DOI: `:pub/<citation-key>`.
 - **Converted data** (records from a database with an `id_uuid`, #20) uses a typed path
-  instead of readable names: `https://lod-am.net/id/<kind>/<uuid>`, uuid in lower case with
+  instead of readable names: `https://w3id.org/lod-am/id/<kind>/<uuid>`, uuid in lower case with
   hyphens. Kinds: `site` (E27), `feature` (E25), `find` (E22), `analysis` (E7, chemical and
   lead isotope), `period` (phases), `culture`, `chronology` (the system a phase belongs to),
   `type` (types, type groups and classes of the typology), `region`, `lab`, `person` and `journal`
@@ -186,7 +189,7 @@ Types are `crm:E55_Type`, materials `crm:E57_Material`; both need a
   ```turtle
   :arslantepe_periods a skos:ConceptScheme ;
       skos:prefLabel "Arslantepe periods"@en ;
-      dcterms:source <https://lod-am.net/id/pub/vignola2019changes> .   # the chronology's source
+      dcterms:source <https://w3id.org/lod-am/id/pub/vignola2019changes> .   # the chronology's source
 
   :Arslantepe_VIA a crm:E4_Period ;
       rdfs:label "Arslantepe VIA"@en ;

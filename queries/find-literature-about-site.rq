@@ -1,5 +1,5 @@
 # Publications documenting objects found in features of a site.
-PREFIX :          <https://lod-am.net/id/>
+PREFIX :          <https://w3id.org/lod-am/id/>
 PREFIX crm:       <http://www.cidoc-crm.org/cidoc-crm/>
 PREFIX crmarchaeo: <http://www.cidoc-crm.org/extensions/crmarchaeo/>
 PREFIX dcterms:   <http://purl.org/dc/terms/>

@@ -1,5 +1,5 @@
 # Must FAIL validation: a name without symbolic content, and a site with two names as reported.
-@prefix :      <https://lod-am.net/id/> .
+@prefix :      <https://w3id.org/lod-am/id/> .
 @prefix crm:   <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos:  <http://www.w3.org/2004/02/skos/core#> .

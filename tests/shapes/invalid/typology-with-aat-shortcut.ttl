@@ -1,6 +1,6 @@
 # Must FAIL validation: an object with a typology type that also carries an AAT type of its
 # own, and a typology concept without a broader concept (LOD-AM/ingest#10, #28).
-@prefix :     <https://lod-am.net/id/> .
+@prefix :     <https://w3id.org/lod-am/id/> .
 @prefix crm:  <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .

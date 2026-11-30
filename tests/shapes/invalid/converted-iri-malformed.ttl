@@ -1,5 +1,5 @@
 # Must FAIL validation: converted IRI that is not /id/<kind>/<uuid>[/<role>] (#20).
-@prefix :      <https://lod-am.net/id/> .
+@prefix :      <https://w3id.org/lod-am/id/> .
 @prefix crm:   <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix afr:   <http://purl.allotrope.org/ontologies/result#> .
 @prefix afx:   <http://purl.allotrope.org/ontologies/property#> .
@@ -11,4 +11,4 @@
 
 :not_detected a crm:E55_Type ; skos:prefLabel "not detected"@en .
 
-<https://lod-am.net/id/analysis/ARSL31A> a crm:E54_Dimension .
+<https://w3id.org/lod-am/id/analysis/ARSL31A> a crm:E54_Dimension .
