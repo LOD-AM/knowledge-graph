@@ -1,0 +1,23 @@
+# The statements about a record (LOD-AM/planning#51): nanopublications the owner wrote with Nanodash,
+# mirrored as published (CONVENTIONS.md "Statements"). With their text, the optional subtype
+# (SIO argument / hypothesis / evidence), the evidence they cite, and the nanopublication with
+# its date and creator. Pattern: ?statement schema:about ?record; ?np npx:introduces ?statement.
+PREFIX :        <https://w3id.org/lod-am/id/>
+PREFIX schema:  <https://schema.org/>
+PREFIX npx:     <http://purl.org/nanopub/x/>
+PREFIX cito:    <http://purl.org/spar/cito/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT ?record ?statement ?text ?subtype ?evidence ?nanopub ?created ?creator WHERE {
+  VALUES ?record { :ARSL31A }
+  ?statement a schema:Statement ;
+             schema:about ?record ;
+             rdf:value ?text .
+  ?nanopub npx:introduces ?statement ;
+           dcterms:created ?created ;
+           dcterms:creator ?creator .
+  OPTIONAL { ?statement a ?subtype . FILTER(?subtype != schema:Statement) }
+  OPTIONAL { ?statement cito:citesAsEvidence ?evidence }
+}
+ORDER BY DESC(?created) ?statement ?evidence

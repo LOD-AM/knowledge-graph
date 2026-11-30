@@ -1,0 +1,12 @@
+@prefix :       <https://w3id.org/lod-am/id/> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
+@prefix cito:   <http://purl.org/spar/cito/> .
+@prefix npx:    <http://purl.org/nanopub/x/> .
+
+# A statement is introduced by exactly one nanopublication, mirrored with its date and creator.
+<https://w3id.org/np/RAexample-invalid-fixture/statement> a schema:Statement ;
+    rdf:value "Text."^^xsd:string .

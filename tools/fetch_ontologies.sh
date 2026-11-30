@@ -15,6 +15,13 @@ CRMSCI_URL="https://cidoc-crm.org/extensions/crmsci/rdfs/3.2/CRMsci_v3.2.rdf"
 CRMARCHAEO_URL="https://cidoc-crm.org/extensions/crmarchaeo/rdfs/2.1.1/CRMarchaeo_v2.1.1.rdf"
 # PROV-O, the dated file of the W3C Recommendation (analysis runs, LOD-AM/planning#49)
 PROV_URL="https://www.w3.org/ns/prov-o-20130430.ttl"
+# The terms of statements written with the Nanodash template "Discourse contribution" (nanopublications,
+# LOD-AM/planning#51): schema.org (release 30.1), SIO (release 1.62, pinned commit), CiTO (stances and
+# evidence; only .../current/, like FaBiO) and ActivityStreams 2.0 (as:inReplyTo).
+SCHEMA_URL="https://raw.githubusercontent.com/schemaorg/schemaorg/main/data/releases/30.1/schemaorg-current-https.ttl"
+SIO_URL="https://raw.githubusercontent.com/MaastrichtU-IDS/semanticscience/eb7e30b424749c0492685ac6c0604663bf2f07f6/ontology/sio/release/sio-release.owl"
+CITO_URL="https://sparontologies.github.io/cito/current/cito.ttl"
+AS_URL="https://www.w3.org/ns/activitystreams-owl"
 
 # Each file must match its sha256 in tools/ontologies.sha256, downloaded or cached: the checks must
 # not change because a host changed a file (FaBiO has no versioned URL, only .../current/). On a
@@ -46,3 +53,7 @@ fetch "$FABIO_URL" fabio.ttl "text/turtle"
 fetch "$CRMSCI_URL" crmsci-3.2.rdf "application/rdf+xml"
 fetch "$CRMARCHAEO_URL" crmarchaeo-2.1.1.rdf "application/rdf+xml"
 fetch "$PROV_URL" prov-o-20130430.ttl "text/turtle"
+fetch "$SCHEMA_URL" schemaorg-30.1.ttl "text/turtle"
+fetch "$SIO_URL" sio-1.62.owl "application/rdf+xml"
+fetch "$CITO_URL" cito.ttl "text/turtle"
+fetch "$AS_URL" activitystreams.ttl "text/turtle"

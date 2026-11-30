@@ -40,6 +40,14 @@
 # Provenance of analysis runs (PROV-O, W3C Recommendation 2013-04-30)
 @prefix prov:      <http://www.w3.org/ns/prov#> .
 
+# Statements and arguments: nanopublications written with Nanodash (template "Discourse contribution",
+# LOD-AM/planning#51), mirrored as published. CONVENTIONS.md "Statements".
+@prefix schema:    <https://schema.org/> .
+@prefix sio:       <http://semanticscience.org/resource/> .
+@prefix cito:      <http://purl.org/spar/cito/> .
+@prefix as:        <https://www.w3.org/ns/activitystreams#> .
+@prefix npx:       <http://purl.org/nanopub/x/> .
+
 # W3C
 @prefix rdf:       <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:      <http://www.w3.org/2000/01/rdf-schema#> .
