@@ -6,7 +6,9 @@ For every Turtle file given (default: examples/ and data/):
   2. its prefixes match tools/prefixes.ttl;
   3. it uses no forbidden namespaces (fake or HTML-page IRIs);
   4. every CIDOC CRM / CRMsci / CRMarchaeo / Allotrope / FaBiO / PROV-O term it uses exists in
-     CRM 7.1.3 / CRMsci 3.2 / CRMarchaeo 2.1.1 / AFO 2025/12 / FaBiO / PROV-O 2013-04-30;
+     CRM 7.1.3 / CRMsci 3.2 / CRMarchaeo 2.1.1 / AFO 2025/12 / FaBiO / PROV-O 2013-04-30, and every
+     term of statements (nanopublications, LOD-AM/planning#51) in schema.org 30.1 / SIO 1.62 / CiTO /
+     ActivityStreams 2.0; nanopublication terms (npx:) only from the verified list NPX below;
   5. every CRM, CRMsci and CRMarchaeo property is used within its rdfs:domain and rdfs:range,
      as far as the explicit rdf:type statements allow us to tell (PROV-O domains and ranges
      are not checked: records are CRM-typed and stand as prov:Entity without being typed so,
@@ -33,6 +35,18 @@ CHEBI = "http://purl.obolibrary.org/obo/CHEBI_"
 AF = "http://purl.allotrope.org/ontologies/"
 FABIO = "http://purl.org/spar/fabio/"
 PROV = "http://www.w3.org/ns/prov#"
+SCHEMA = "https://schema.org/"
+SIO = "http://semanticscience.org/resource/"
+CITO = "http://purl.org/spar/cito/"
+AS = "https://www.w3.org/ns/activitystreams#"
+NPX = "http://purl.org/nanopub/x/"
+# Small vocabularies, checked for existence only: namespace -> name in messages
+SMALL = {FABIO: "FaBiO", PROV: "PROV-O", SCHEMA: "schema.org 30.1", SIO: "SIO 1.62", CITO: "CiTO", AS: "ActivityStreams 2.0"}
+# npx: has no vocabulary file to pin; each term is defined in a nanopublication, checked by hand
+# against https://query.knowledgepixels.com/repo/full (its rdfs:label noted here).
+NPX_VERIFIED = {
+    NPX + "introduces",   # RAvqXPNKPf56…: "introduces - the nanopublication consists of an introduction of the given resource"
+}
 FORBIDDEN = {
     "http://www.allotrope.org/": "not an Allotrope namespace; use http://purl.allotrope.org/ontologies/{result,material,process,property}#",
     "http://vocab.getty.edu/page/": "HTML page IRI; use the concept IRI http://vocab.getty.edu/aat/<id>",
@@ -48,9 +62,13 @@ def load_reference():
     crm.parse(CACHE / "crmsci-3.2.rdf", format="xml")   # one graph: CRMsci declares e.g. E18 ⊑ S10
     crm.parse(CACHE / "crmarchaeo-2.1.1.rdf", format="xml")
     afo = Graph().parse(CACHE / "afo-2025-12.ttl", format="turtle")
-    fabio = Graph().parse(CACHE / "fabio.ttl", format="turtle")
-    fabio.parse(CACHE / "prov-o-20130430.ttl", format="turtle")   # small vocabularies checked for existence only
-    return crm, afo, fabio
+    small = Graph().parse(CACHE / "fabio.ttl", format="turtle")   # small vocabularies checked for existence only
+    small.parse(CACHE / "prov-o-20130430.ttl", format="turtle")
+    small.parse(CACHE / "schemaorg-30.1.ttl", format="turtle")
+    small.parse(CACHE / "sio-1.62.owl", format="xml")
+    small.parse(CACHE / "cito.ttl", format="turtle")
+    small.parse(CACHE / "activitystreams.ttl", format="turtle")
+    return crm, afo, small
 
 
 def superclasses(crm, cls, _memo={}):
@@ -78,7 +96,8 @@ def crm_types(g, crm, node):
 
 
 def short(u):
-    return str(u).replace(CRM, "crm:").replace(CRMSCI, "crmsci:").replace(CRMARCHAEO, "crmarchaeo:").replace(AF, "af:").replace(FABIO, "fabio:").replace(PROV, "prov:")
+    return str(u).replace(CRM, "crm:").replace(CRMSCI, "crmsci:").replace(CRMARCHAEO, "crmarchaeo:").replace(AF, "af:").replace(FABIO, "fabio:").replace(PROV, "prov:") \
+        .replace(SCHEMA, "schema:").replace(SIO, "sio:").replace(CITO, "cito:").replace(AS, "as:").replace(NPX, "npx:")
 
 
 def check_file(path, crm, afo, fabio, canonical, chebi, wikidata, mardi):
@@ -113,10 +132,11 @@ def check_file(path, crm, afo, fabio, canonical, chebi, wikidata, mardi):
             errors.append(f"unknown CRM 7.1.3 / CRMsci 3.2 / CRMarchaeo 2.1.1 term {short(t)}")
         if st.startswith(AF) and (t, None, None) not in afo:
             errors.append(f"unknown Allotrope term {short(t)}")
-        if st.startswith(FABIO) and (t, None, None) not in fabio:
-            errors.append(f"unknown FaBiO term {short(t)}")
-        if st.startswith(PROV) and (t, None, None) not in fabio:
-            errors.append(f"unknown PROV-O term {short(t)}")
+        for ns, name in SMALL.items():
+            if st.startswith(ns) and (t, None, None) not in fabio:
+                errors.append(f"unknown {name} term {short(t)}")
+        if st.startswith(NPX) and st not in NPX_VERIFIED:
+            errors.append(f"unverified nanopublication term {short(t)} (add it to NPX_VERIFIED after checking its definition)")
 
     for n in set(g.subjects()) | set(g.objects()):
         if isinstance(n, URIRef) and str(n).startswith(CHEBI) and str(n)[len(CHEBI) - 6:] not in chebi:
