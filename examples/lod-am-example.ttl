@@ -24,6 +24,11 @@
 @prefix skos:      <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd:       <http://www.w3.org/2001/XMLSchema#> .
 @prefix prov:      <http://www.w3.org/ns/prov#> .
+@prefix schema:    <https://schema.org/> .
+@prefix sio:       <http://semanticscience.org/resource/> .
+@prefix cito:      <http://purl.org/spar/cito/> .
+@prefix as:        <https://www.w3.org/ns/activitystreams#> .
+@prefix npx:       <http://purl.org/nanopub/x/> .
 
 # ============================================================================
 # LOD-AM Combined Ontology Example
@@ -424,6 +429,25 @@ mardi:Q56805 a prov:SoftwareAgent .                      # R
     dcterms:isPartOf <https://doi.org/10.5281/zenodo.24636591> .     # the query
 <https://doi.org/10.5281/zenodo.24636591> a prov:Entity ;
     rdfs:label "LOD-AM analyses, run 6297f675-1e83-40aa-893b-c878ed805a32"@en .
+
+# ----------------------------------------------------------------------------
+# STATEMENTS (nanopublications, mirrored as published; CONVENTIONS.md "Statements")
+# ----------------------------------------------------------------------------
+# ILLUSTRATIVE: the nanopublication IRIs below are not real, and the text is no claim of the
+# owner's. A real statement is written with Nanodash (template "Discourse contribution") and
+# keeps its own IRIs; LOD-AM writes none of these triples, it only mirrors them.
+
+<https://w3id.org/np/RAexample-illustrative-not-a-real-nanopublication/statement>
+    a schema:Statement , sio:SIO_000284 ;                # sio: hypothesis
+    rdf:value "Illustrative hypothesis about the example analysis ARSL31A, based on the example run."^^xsd:string ;
+    schema:about :ARSL31A ;
+    cito:citesAsEvidence :run_example .
+
+<https://w3id.org/np/RAexample-illustrative-not-a-real-nanopublication>
+    npx:introduces <https://w3id.org/np/RAexample-illustrative-not-a-real-nanopublication/statement> ;
+    dcterms:created "2026-12-01T10:00:00Z"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0000-0002-1825-0097> ;   # ORCID's example iD
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
 
 # ----------------------------------------------------------------------------
 # LITERATURE (FaBiO + PRISM + Dublin Core)

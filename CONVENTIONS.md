@@ -334,6 +334,45 @@ mardi:Q56805 a prov:SoftwareAgent .
 - Records stay CRM/AFO-typed: they are used as `prov:Entity` without being typed so, and
   `make check` checks PROV-O terms for existence, not their domains and ranges.
 
+### Statements
+Scientific statements and arguments about records, runs and publications are **nanopublications**
+the owner writes with Nanodash (owner, 2026-11-28, LOD-AM/planning#51), with the existing template
+"Discourse contribution" (`https://w3id.org/np/RAviXo8yYqCIoOn6gcgHXyJKDjmWoO9CndMTpcSn5xX0c`, the
+current version on 2026-11-30). LOD-AM **mints no IRIs** for them and **writes none of their triples**:
+it mirrors the owner's current statements as published, so they can be queried with the records.
+```turtle
+# assertion graph of the nanopublication, as published
+<https://w3id.org/np/RA…/statement> a schema:Statement , sio:SIO_000284 ;   # optional subtype: hypothesis
+    rdf:value "The statement as text."^^xsd:string ;                        # exactly one
+    schema:about :ARSL31A ;                              # 0..n: what it is about (LOD-AM IRIs, w3id)
+    cito:citesAsEvidence <https://doi.org/10.5281/zenodo.24636591> ;   # 0..n: evidence (a run's version DOI)
+    cito:disagreesWith <https://w3id.org/np/RA…/statement> ;           # 0..1 stance toward another statement
+    as:inReplyTo <https://w3id.org/np/RA…/statement> .                 # 0..1 reply
+
+# from its publication info: only these four triples
+<https://w3id.org/np/RA…> npx:introduces <https://w3id.org/np/RA…/statement> ;
+    dcterms:created "2026-12-01T10:00:00Z"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/…> ;              # the owner's ORCID iD
+    dcterms:license <https://creativecommons.org/…> .
+```
+- **IRIs**: the nanopublication `https://w3id.org/np/<RA…>` and its statement `…/statement` stay theirs;
+  `schema:about` and the evidence use LOD-AM's w3id IRIs for records and the **version DOIs** of runs
+  (LOD-AM/analyses) and data releases (owner, 2026-11-28). Statements are written only after the
+  w3id switch (#53), so they carry the final IRIs.
+- **Terms**, as the template uses them (all checked by `make check`): `schema:Statement`, `schema:about`
+  (schema.org 30.1); the optional subtypes `sio:SIO_000259` argument, `sio:SIO_000284` hypothesis,
+  `sio:SIO_001394` evidence (SIO 1.62); `cito:citesAsEvidence` and the stances (43 CiTO properties, e.g.
+  `cito:agreesWith`, `cito:disagreesWith`, `cito:extends`); `as:inReplyTo` (ActivityStreams 2.0);
+  `npx:introduces` (defined in the nanopublication network, see `tools/check_terms.py`).
+- **Mirrored as published**: nothing is added, changed or merged into the records; a page shows the
+  statement and links to its nanopublication. Only **current** statements: a newer version supersedes
+  one, a retraction withdraws it, and both count only when signed with the same key as the original,
+  so the mirror selects by the owner's signing key, not only by ORCID iD.
+- **Where the mirror lives** (a daily loader into its own named graph in the triplestore, or the website
+  build) is open until the first statements exist (LOD-AM/planning#51).
+- Query: `queries/find-statements-about-record.rq`. The example's statement is illustrative and its
+  nanopublication IRI is not real.
+
 ### Literature
 ```turtle
 <https://doi.org/10.3406/paleo.2002.4745> a fabio:JournalArticle, crm:E31_Document ;

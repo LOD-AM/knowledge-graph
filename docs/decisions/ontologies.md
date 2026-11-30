@@ -141,7 +141,11 @@ Skip events that don't add value to our use cases (excavation, conservation, mov
 - **Formal mappings**: Create OWL mappings between CIDOC CRM and AFO when interoperability needs grow
 - **Additional ontologies**: CRMsci, CRMarchaeo and GeoSPARQL are in use since (CONVENTIONS.md); PROV-O for analysis runs (section 4)
 - **Scientific argumentation**: nanopublications, written with Nanodash and mirrored on lod-am.net
-  (owner, 2026-11-27, LOD-AM/planning#51), instead of AMO or CRMinf
+  (owner, 2026-11-27, LOD-AM/planning#51), instead of AMO or CRMinf. Template "Discourse contribution"
+  (owner, 2026-11-28): its terms come from schema.org, SIO, CiTO and ActivityStreams. Since 2026-11-30
+  `make check` checks them against pinned releases (schema.org 30.1, SIO 1.62, CiTO 2.9.2, AS 2.0) like
+  PROV-O, so a mirrored statement or a query can't use a term these vocabularies lack. The template is
+  used as it is: no LOD-AM terms, no LOD-AM IRIs for statements (CONVENTIONS.md "Statements").
 
 ---
 

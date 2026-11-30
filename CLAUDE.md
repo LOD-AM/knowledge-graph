@@ -6,8 +6,8 @@ but nonexistent term is the most common and most damaging mistake here.
 
 ## Before you finish any change
 Run `make` (needs `make install` once, and network for `make fetch`). It must pass.
-`make fetch` downloads from cidoc-crm.org, purl.allotrope.org and
-sparontologies.github.io; the converter needs vocab.getty.edu. The cloud
+`make fetch` downloads from cidoc-crm.org, purl.allotrope.org, sparontologies.github.io,
+www.w3.org and raw.githubusercontent.com; the converter needs vocab.getty.edu. The cloud
 environment "LOD-AM" allows these hosts, and its setup script runs
 `make install` + `make fetch`.
 - `make check`: parse, prefixes, term existence (CRM 7.1.3 / AFO / FaBiO), CRM domain/range
@@ -27,7 +27,9 @@ environment "LOD-AM" allows these hosts, and its setup script runs
   ones there and run `make verify-chebi` (EBI OLS, www.ebi.ac.uk). Same for Wikidata:
   `tools/wikidata.tsv`, `make verify-wikidata` (www.wikidata.org, descriptive User-Agent). Same for
   MaRDI (methods and software of analysis runs): `tools/mardi.tsv`, `make verify-mardi`
-  (portal.mardi4nfdi.de). PROV-O is checked against `.cache/prov-o-20130430.ttl`.
+  (portal.mardi4nfdi.de). PROV-O is checked against `.cache/prov-o-20130430.ttl`; the terms of
+  statements (nanopublications) against `schemaorg-30.1.ttl`, `sio-1.62.owl`, `cito.ttl` and
+  `activitystreams.ttl`; `npx:` terms only from `NPX_VERIFIED` in `tools/check_terms.py`.
 - CIDOC CRM is **7.1.3**: `E22_Human-Made_Object`, no `P71_is_listed_in`,
   `P41_classified` goes from E17 to the object.
 - Base IRI `https://w3id.org/lod-am/id/`, prefixes only from `tools/prefixes.ttl`.
@@ -63,6 +65,9 @@ environment "LOD-AM" allows these hosts, and its setup script runs
   (FaBiO comes from `…/current/`: a change upstream now fails `make fetch` instead of changing the checks).
 - Base IRI on w3id.org (planning#53, live redirect since 2026-11-30): `https://w3id.org/lod-am/id/`, forwarded
   1:1 to `lod-am.net`; old `lod-am.net/id/` IRIs fail `make check`. Registration files: `docs/w3id/lod-am/`.
+- Statements (planning#51): CONVENTIONS "Statements" (the owner's nanopublications, template "Discourse
+  contribution", mirrored as published; where the mirror lives is still open), shapes, query
+  `find-statements-about-record.rq`. The test network `test.query.knowledgepixels.com` is separate from the main one.
 - Known gaps: the Getty SPARQL
   endpoint is sometimes degraded (the converter then refuses to write).
 
