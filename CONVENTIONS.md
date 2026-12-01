@@ -286,12 +286,12 @@ mardi:Q56805 a prov:SoftwareAgent .
 
 :run_example_input a prov:Collection ;                     # the analysed records (#50)
     prov:hadMember :analysis_1, :analysis_2 ;              # every one of them, nothing else
-    prov:wasDerivedFrom <https://doi.org/10.5281/zenodo.24469235> ;   # the data release (#48)
+    prov:wasDerivedFrom <https://doi.org/10.5281/zenodo.24697172> ;   # the data release (#48)
     dcterms:source <https://github.com/LOD-AM/analyses/blob/<commit>/queries/summary.rq> .  # the query
 
-<https://doi.org/10.5281/zenodo.24469235> a prov:Entity ;
-    rdfs:label "LOD-AM release 0.2.1"@en ;
-    dcterms:identifier "7e6fde30…" .                       # sha256 of the release manifest
+<https://doi.org/10.5281/zenodo.24697172> a prov:Entity ;
+    rdfs:label "LOD-AM release 0.2.2"@en ;
+    dcterms:identifier "ddcad036…" .                       # sha256 of the release manifest
 ```
 - **The data release** is the **version DOI** of the website release on Zenodo (not the concept
   DOI, which moves), as `prov:wasDerivedFrom` of the input. Its `dcterms:identifier` is the
