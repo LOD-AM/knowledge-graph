@@ -407,12 +407,12 @@ mardi:Q56805 a prov:SoftwareAgent .                      # R
 
 :run_example_input a prov:Collection ;
     prov:hadMember :ARSL31A, :ARSL18_pb ;                # every analysed record, nothing else
-    prov:wasDerivedFrom <https://doi.org/10.5281/zenodo.24469235> ;   # release 0.2.1
+    prov:wasDerivedFrom <https://doi.org/10.5281/zenodo.24697172> ;   # release 0.2.2 (w3id IRIs)
     dcterms:source <https://github.com/LOD-AM/analyses/blob/0000000000000000000000000000000000000000/queries/example-summary.rq> .
 
-<https://doi.org/10.5281/zenodo.24469235> a prov:Entity ;
-    rdfs:label "LOD-AM release 0.2.1"@en ;
-    dcterms:identifier "7e6fde30b95209428b92094ecaa961c0c75f1c2ab689a99dbea0e168167956d2" .   # manifest_sha256
+<https://doi.org/10.5281/zenodo.24697172> a prov:Entity ;
+    rdfs:label "LOD-AM release 0.2.2"@en ;
+    dcterms:identifier "ddcad0360fe93829b4333704d426ba4ee8df6f053b2c4094be505f0bcb0d158f" .   # manifest_sha256
 
 :fabian_fricke a foaf:Person ;
     foaf:name "Fabian Fricke" .
