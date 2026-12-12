@@ -1,0 +1,9 @@
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <https://schema.org/> .
+
+# Must FAIL make check: a topic named by its Wikidata page URL; use the entity IRI
+# http://www.wikidata.org/entity/Q637254 (LOD-AM/planning#70).
+<https://w3id.org/np/RAexample-invalid-fixture/statement> a schema:Statement ;
+    rdf:value "Text."^^xsd:string ;
+    schema:about <https://www.wikidata.org/wiki/Q637254> .

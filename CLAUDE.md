@@ -49,7 +49,7 @@ environment "LOD-AM" allows these hosts, and its setup script runs
 `data/` generated RDF · `converter/` Node (CommonJS, no deps) ·
 `tools/` Python checks · `docs/decisions/` why · `ontologies/`, `vocabularies/` usage notes
 
-## Where to resume (state 2026-11-30)
+## Where to resume (state 2026-12-12)
 - Decided and implemented: #1 mass fraction, #2 sampling event (CRMsci 3.2), #3 AFO
   class on samples only, #4 Pleiades as E42 identifier, #5 `P8i_witnessed`, #6 CRMarchaeo
   2.1.1 (`AP21i_is_contained_in`, features also A2), #8 GeoSPARQL, #12 labels on main
@@ -68,6 +68,10 @@ environment "LOD-AM" allows these hosts, and its setup script runs
 - Statements (planning#51): CONVENTIONS "Statements" (the owner's nanopublications, template "Discourse
   contribution", mirrored as published; where the mirror lives is still open), shapes, query
   `find-statements-about-record.rq`. The test network `test.query.knowledgepixels.com` is separate from the main one.
+- Stable IRIs (planning#70, owner 2026-12-12): released IRIs stay (CONVENTIONS "IRIs", Persistence); every
+  publication is `pub/<uuid>` (stored `literature.id_uuid`, DOI only `prism:doi`); authors/editors one string
+  (`dc:creator`/`dc:contributor`), journal `prism:publicationName`; no `person/`/`journal/` IRIs (`make check`).
+  Statements name topics by Wikidata entity IRIs in `schema:about`. Ingest, pipeline and website follow.
 - Known gaps: the Getty SPARQL
   endpoint is sometimes degraded (the converter then refuses to write).
 

@@ -1,0 +1,14 @@
+# Must FAIL validation: a publication named by its citation key (it changes with the key;
+# LOD-AM/planning#70).
+@prefix :        <https://w3id.org/lod-am/id/> .
+@prefix crm:     <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix fabio:   <http://purl.org/spar/fabio/> .
+@prefix prism:   <http://prismstandard.org/namespaces/basic/2.0/> .
+@prefix dc:      <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+
+<https://w3id.org/lod-am/id/pub/vignola2019changes> a fabio:JournalArticle, crm:E31_Document ;
+    dcterms:title "An article" ;
+    dcterms:identifier "vignola2019changes" ;
+    dc:creator "Vignola, C" .

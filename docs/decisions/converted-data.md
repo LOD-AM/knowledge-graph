@@ -54,3 +54,26 @@ Decided by the owner, all five points as proposed. Registered as perma-id/w3id.o
   rejects them as identifiers.
 - **Graph names in the triplestore stay** on `lod-am.net`: they are internal.
 - Not moved: the shapes namespace `https://lod-am.net/shapes/` (names of SHACL shapes, not data).
+
+## Stable IRIs; literature without persons and journals (2026-12-12, LOD-AM/planning#70)
+
+Decided by the owner in chat, before the first statement (planning#51): a nanopublication can't be
+changed after publishing, so what it points to must keep its IRI. LOD-AM is early enough that IRIs
+could still change once.
+- **Persistence:** released IRIs keep resolving and keep their meaning (CONVENTIONS "IRIs"). An IRI
+  never contains what can be corrected; uuids are stored, not derived. Unreleased records stay free.
+- **Publications: `/id/pub/<uuid>` for all,** from a stored `id_uuid` of the database's `literature`
+  row. Before, a publication with a DOI had the DOI URL as its IRI (so no LOD-AM IRI, no page under
+  `/id/` and no content negotiation) and one without had `pub/<citation-key>`, which changed with the
+  key, or when a DOI turned up. The DOI stays as `prism:doi`; statements about the paper itself can
+  still use it.
+- **No person resources for literature; authors and editors as one string each** (`dc:creator`,
+  `dc:contributor`). Zotero has no identifier per author, so person IRIs were derived from the
+  spelling of the name: a corrected spelling gave a new IRI, and initials or variants split one
+  person into several. External identifiers (Wikidata, ORCID, GND) were considered; matching by
+  hand isn't worth it while linking an author's publications isn't in LOD-AM's scope. One string
+  (not one value per author) keeps the order, which RDF loses for repeated values; the website had
+  to guess the first author from the citation key. `dcterms:creator` is not used: its range is an
+  agent. Persons may come back when LOD-AM has more sources.
+- **Journals as text** (`prism:publicationName`), for the same reason: their IRIs were derived from
+  the title, and 13 of 16 journals in the Zotero group have no ISSN (2026-12-12).

@@ -22,6 +22,7 @@
 @prefix fabio:     <http://purl.org/spar/fabio/> .
 @prefix prism:     <http://prismstandard.org/namespaces/basic/2.0/> .
 @prefix dcterms:   <http://purl.org/dc/terms/> .
+@prefix dc:        <http://purl.org/dc/elements/1.1/> .   # DC 1.1: authors and editors as one string (LOD-AM/planning#70)
 @prefix foaf:      <http://xmlns.com/foaf/0.1/> .
 
 # Controlled vocabularies
