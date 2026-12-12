@@ -1,0 +1,14 @@
+# Must FAIL validation: a publication named by its DOI. Every publication is /id/pub/<uuid>, the
+# DOI is only prism:doi (LOD-AM/planning#70).
+@prefix :        <https://w3id.org/lod-am/id/> .
+@prefix crm:     <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix fabio:   <http://purl.org/spar/fabio/> .
+@prefix prism:   <http://prismstandard.org/namespaces/basic/2.0/> .
+@prefix dc:      <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+
+<https://doi.org/10.3406/paleo.2002.4745> a fabio:JournalArticle, crm:E31_Document ;
+    dcterms:title "An article" ;
+    dc:creator "Somebody, A" ;
+    prism:doi "10.3406/paleo.2002.4745" .

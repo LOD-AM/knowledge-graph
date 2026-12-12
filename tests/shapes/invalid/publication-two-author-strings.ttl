@@ -1,0 +1,12 @@
+# Must FAIL validation: one dc:creator per author loses the order; the authors are one string.
+@prefix :        <https://w3id.org/lod-am/id/> .
+@prefix crm:     <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix fabio:   <http://purl.org/spar/fabio/> .
+@prefix prism:   <http://prismstandard.org/namespaces/basic/2.0/> .
+@prefix dc:      <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+
+<https://w3id.org/lod-am/id/pub/00000000-0000-4000-8000-000000000001> a fabio:JournalArticle, crm:E31_Document ;
+    dcterms:title "An article" ;
+    dc:creator "Somebody, A", "Else, B" .

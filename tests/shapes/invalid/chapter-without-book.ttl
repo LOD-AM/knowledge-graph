@@ -1,13 +1,16 @@
-# Must FAIL validation: a book chapter that is part of a journal, a book without a title,
-# and an editor that is a string (LOD-AM/ingest#12).
+# Must FAIL validation: a book chapter that is part of an article instead of a book, and a book
+# without a title (LOD-AM/ingest#12).
 @prefix :        <https://w3id.org/lod-am/id/> .
 @prefix crm:     <http://www.cidoc-crm.org/cidoc-crm/> .
 @prefix fabio:   <http://purl.org/spar/fabio/> .
+@prefix prism:   <http://prismstandard.org/namespaces/basic/2.0/> .
+@prefix dc:      <http://purl.org/dc/elements/1.1/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
 
-:pub_chapter a fabio:BookChapter, crm:E31_Document ;
+<https://w3id.org/lod-am/id/pub/00000000-0000-4000-8000-000000000001> a fabio:BookChapter, crm:E31_Document ;
     dcterms:title "A chapter" ;
-    dcterms:isPartOf :pub_journal .
-:pub_journal a fabio:Journal ; dcterms:title "A journal" .
-:pub_book a fabio:Book, crm:E31_Document ;
-    dcterms:contributor "Somebody" .
+    dcterms:isPartOf <https://w3id.org/lod-am/id/pub/00000000-0000-4000-8000-000000000002> .
+<https://w3id.org/lod-am/id/pub/00000000-0000-4000-8000-000000000002> a fabio:JournalArticle, crm:E31_Document ;
+    dcterms:title "An article" ; dc:creator "Somebody, A" .
+<https://w3id.org/lod-am/id/pub/00000000-0000-4000-8000-000000000001/book> a fabio:Book, crm:E31_Document .

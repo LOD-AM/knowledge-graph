@@ -23,30 +23,41 @@ shapes in the same PR. *Why* we chose each ontology/vocabulary is in
   It is a persistent identifier (w3id.org, LOD-AM/planning#53): w3id forwards every path 1:1 to
   `https://lod-am.net/…`, where the pages, Turtle and JSON-LD are served. `https://lod-am.net/id/…`
   is only that location, never an identifier in the data (`make check` rejects it).
+- **Persistence** (owner, 2026-12-12, LOD-AM/planning#70): every IRI under
+  `https://w3id.org/lod-am/id/` that has been in a release keeps resolving and keeps its meaning,
+  and is never reused. This covers the records and their helper nodes (e.g. a single value,
+  `/id/analysis/<uuid>/sn`), publications, analysis runs and the hand-written vocabularies
+  (topics, feature types: a concept is never renamed; one that goes is deprecated). It holds from
+  the first release with `pub/<uuid>` IRIs on; the earlier releases (0.2.1, 0.2.2) are archived with
+  their IRIs. Records that were never released are not covered. So:
+  - an IRI never contains what can be corrected (a name, title, citation key or reported number):
+    uuids are minted once and stored in the research database;
+  - a released record that is deleted or merged keeps its IRI, which then points to what replaced it
+    (the terms are chosen when the first case happens);
+  - statements (nanopublications) and other outside links may rely on these IRIs.
 - Local names: `snake_case`, ASCII only, derived from the source
   (e.g. `:spearhead_1`, `:sample_ARSL31A`). Parts: `<parent>_<part>`
   (`:spearhead_1_blade`). Helper nodes: `<parent>_<role>`
   (`:spearhead_1_id`, `:assign_spearhead_1_type`, `:p03wskdnzgc_TIME_SPAN`).
-- Publications without a DOI: `:pub/<citation-key>`.
 - **Converted data** (records from a database with an `id_uuid`, #20) uses a typed path
   instead of readable names: `https://w3id.org/lod-am/id/<kind>/<uuid>`, uuid in lower case with
   hyphens. Kinds: `site` (E27), `feature` (E25), `find` (E22), `analysis` (E7, chemical and
   lead isotope), `period` (phases), `culture`, `chronology` (the system a phase belongs to),
-  `type` (types, type groups and classes of the typology), `region`, `lab`, `person` and `journal`
-  (uuid derived from the name or title, see Literature), `run` (a statistical analysis run, see
-  Statistical analyses). Publications: `pub/<citation-key>`. Helper nodes without a uuid of their own hang below their record with a
+  `type` (types, type groups and classes of the typology), `region`, `lab`, `pub` (publications,
+  see Literature), `run` (a statistical analysis run, see Statistical analyses). There are no
+  `person` or `journal` IRIs (planning#70: literature names them as text). Helper nodes without a uuid of their own hang below their record with a
   slash: `<record IRI>/<role>`, role in `snake_case` (`/id/find/<uuid>/id`,
   `/id/site/<uuid>/location`, `/id/analysis/<uuid>/sample`, `/id/analysis/<uuid>/sn`,
   `/id/analysis/<uuid>/pb207_pb206`). `make validate` checks the pattern and that `site`,
   `feature`, `find` and `analysis` IRIs carry their class. The hand-written `examples/` keep
-  readable names.
+  readable names, except publications: their IRIs are checked, so the example uses illustrative uuids.
 - **Reuse external IRIs** wherever they exist: MaRDI items for statistical methods and software
   (only ids in [tools/mardi.tsv](tools/mardi.tsv)), Getty AAT concept IRIs
   (`http://vocab.getty.edu/aat/<id>`, never `/page/aat/`), PeriodO ARKs,
   Pleiades places (as identifiers, see Sites), ChEBI elements (only ids listed in
   [tools/chebi.tsv](tools/chebi.tsv), verified against ChEBI), Wikidata for nuclides and
-  places (only ids in [tools/wikidata.tsv](tools/wikidata.tsv)), ROR for institutions,
-  DOI URLs for articles.
+  places (only ids in [tools/wikidata.tsv](tools/wikidata.tsv)), ROR for institutions.
+  DOIs of publications are values (`prism:doi`), not their IRIs (see Literature).
 - Prefixes: only those in [tools/prefixes.ttl](tools/prefixes.ttl), bound to
   exactly those namespaces.
 - Never commit placeholder IRIs (`example.org`, `http://base/`).
@@ -189,7 +200,7 @@ Types are `crm:E55_Type`, materials `crm:E57_Material`; both need a
   ```turtle
   :arslantepe_periods a skos:ConceptScheme ;
       skos:prefLabel "Arslantepe periods"@en ;
-      dcterms:source <https://w3id.org/lod-am/id/pub/vignola2019changes> .   # the chronology's source
+      dcterms:source <https://w3id.org/lod-am/id/pub/<uuid>> .   # the chronology's source (a publication)
 
   :Arslantepe_VIA a crm:E4_Period ;
       rdfs:label "Arslantepe VIA"@en ;
@@ -345,6 +356,7 @@ it mirrors the owner's current statements as published, so they can be queried w
 <https://w3id.org/np/RA…/statement> a schema:Statement , sio:SIO_000284 ;   # optional subtype: hypothesis
     rdf:value "The statement as text."^^xsd:string ;                        # exactly one
     schema:about :ARSL31A ;                              # 0..n: what it is about (LOD-AM IRIs, w3id)
+    schema:about wd:Q637254 ;                            # 0..n: topics (Wikidata entity IRIs), here archaeometallurgy
     cito:citesAsEvidence <https://doi.org/10.5281/zenodo.24698189> ;   # 0..n: evidence (a run's version DOI)
     cito:disagreesWith <https://w3id.org/np/RA…/statement> ;           # 0..1 stance toward another statement
     as:inReplyTo <https://w3id.org/np/RA…/statement> .                 # 0..1 reply
@@ -358,7 +370,20 @@ it mirrors the owner's current statements as published, so they can be queried w
 - **IRIs**: the nanopublication `https://w3id.org/np/<RA…>` and its statement `…/statement` stay theirs;
   `schema:about` and the evidence use LOD-AM's w3id IRIs for records and the **version DOIs** of runs
   (LOD-AM/analyses) and data releases (owner, 2026-11-28). Statements are written only after the
-  w3id switch (#53), so they carry the final IRIs.
+  w3id switch (#53) and the stable publication IRIs (#70), so they carry the final IRIs.
+- **What a statement is about** (owner, 2026-12-12, LOD-AM/planning#70), all in the template's
+  "is about" (`schema:about`), told apart by their namespace:
+  - **records** by their w3id IRI, never by a page URL on `lod-am.net` (the shapes reject it), and
+    only released records: their IRIs stay (see IRIs, Persistence) and they have a page;
+  - **topics** as Wikidata items, by their entity IRI `http://www.wikidata.org/entity/Q…`, never
+    `…/wiki/Q…` (`make check` rejects it). Each item goes into [tools/wikidata.tsv](tools/wikidata.tsv)
+    (`make verify-wikidata`) **before** the statement is published: `make check` rejects any other, and
+    the list gives the website its label without asking Wikidata. No LOD-AM topic IRIs (`:topic_…`): a
+    statement stands on its own in the nanopublication network, and the topics vocabulary files the
+    blog. A statement appears under a LOD-AM topic only through the topic's `skos:exactMatch`.
+- **Evidence** (`cito:citesAsEvidence`): records, version DOIs of runs and releases, DOIs of
+  publications; never a blog post. Statements are on the level of scientific publications and kept
+  apart from the blog (owner, 2026-12-12); a post may discuss a statement, not the other way round.
 - **Licence**: CC BY 4.0, like the rest of LOD-AM (owner, 2026-11-30; chosen in Nanodash's publication
   info before publishing, since a nanopublication can't be changed afterwards). The mirror only takes
   statements under it.
@@ -378,30 +403,38 @@ it mirrors the owner's current statements as published, so they can be queried w
 
 ### Literature
 ```turtle
-<https://doi.org/10.3406/paleo.2002.4745> a fabio:JournalArticle, crm:E31_Document ;
-    dcterms:title "..." ;                               # REQUIRED
-    dcterms:creator :andreas_hauptmann ;                # REQUIRED, foaf:Person
+<https://w3id.org/lod-am/id/pub/a19c5161-a91f-44de-9ea2-0cbd1c3b2560> a fabio:JournalArticle, crm:E31_Document ;
+    dcterms:title "..." ;                                # REQUIRED
+    dcterms:identifier "hauptmann2002chemical" ;         # the citation key
+    dc:creator "Hauptmann, Andreas; Schmitt-Strecker, Sigrid; Begemann, Friedrich; Palmieri, Alberto M" ;
     fabio:hasPublicationYear "2002"^^xsd:gYear ;
-    prism:doi "10.3406/paleo.2002.4745" ;
-    prism:startingPage "43" ; prism:endingPage "69" ;
-    dcterms:isPartOf :journal_paleorient .              # fabio:Journal
+    prism:doi "10.3406/paleo.2002.4745" ;                # a value, not the IRI
+    prism:publicationName "Paléorient" ;                 # the journal, as text
+    prism:startingPage "43" ; prism:endingPage "69" .
 ```
 
 **Converted literature** (LOD-AM/ingest#12, #14): the FaBiO records come from the owner's
 public Zotero group (https://www.zotero.org/groups/6765723/lod-am/library), one per entry of
 the database's `literature` table, matched by the citation key.
-- IRI: the DOI URL where Zotero has a DOI, else `/id/pub/<citation-key>`. A book chapter's book is
-  `/id/pub/<citation-key>/book`.
+- IRI: `/id/pub/<uuid>` for every publication, with or without a DOI (owner, 2026-12-12,
+  LOD-AM/planning#70). The uuid is the `literature` row's `id_uuid`, minted once and stored. The DOI
+  (`prism:doi`) and the citation key (`dcterms:identifier`) are values, never part of the IRI: a key
+  can be corrected and a DOI can turn up later. A book chapter's book hangs below the chapter,
+  `/id/pub/<uuid>/book`.
 - Class by Zotero item type: `journalArticle` → `fabio:JournalArticle`, `book` → `fabio:Book`,
   `bookSection` → `fabio:BookChapter` (`dcterms:isPartOf` its `fabio:Book`), `thesis` →
   `fabio:Thesis`, `conferencePaper` → `fabio:ConferencePaper`; always also `crm:E31_Document`.
 - `dcterms:title` (required), `dcterms:identifier` = the citation key, `fabio:hasPublicationYear`,
   `prism:doi`, `prism:startingPage` / `prism:endingPage` (else `prism:pageRange`), `prism:volume`,
   `prism:issueIdentifier`, `prism:isbn`, `dcterms:publisher` (a string, as in Zotero).
-- Authors `dcterms:creator`, editors `dcterms:contributor` (of a chapter: on its book); persons are
-  `foaf:Person` (`/id/person/<uuid>`, uuid from the name; `foaf:name`, `foaf:familyName`,
-  `foaf:givenName`); "others" (et al.) is no person. Journals are `fabio:Journal`
-  (`/id/journal/<uuid>`, uuid from the title).
+- **Authors and editors are text** (owner, 2026-12-12, planning#70): authors `dc:creator`, editors
+  `dc:contributor` (of a chapter: on its book), Dublin Core 1.1, **one string each** in Zotero's order:
+  `Family, Given; Family, Given` (a name Zotero keeps in one field as it is). Zotero's "others" becomes
+  a final `et al.`. Articles need their authors. Literature has no person resources (no `foaf:Person`,
+  no `dcterms:creator`, whose range is an agent, not text): who wrote several publications is not
+  modelled until LOD-AM has enough sources to make it worth it.
+- **The journal is text**: `prism:publicationName` on the article, Zotero's journal title as it is
+  (no `fabio:Journal` resources; a missing one is a warning).
 - Finds and analyses cite their publication with `crm:P70i_is_documented_in`.
 
 ### Topics

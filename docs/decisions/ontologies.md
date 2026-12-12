@@ -80,8 +80,9 @@
 - **Integration**: archaeological entities point to the literature via `crm:P70i_is_documented_in` (articles are also `crm:E31_Document`)
 
 **Key classes/properties** (details: [ontologies/fabio](../../ontologies/fabio/README.md)):
-- `fabio:JournalArticle`, `fabio:Journal`, `fabio:hasPublicationYear`
-- `dcterms:title`, `dcterms:creator` → `foaf:Person`
+- `fabio:JournalArticle`, `fabio:hasPublicationYear`
+- `dcterms:title`; authors as one string `dc:creator`, the journal as text `prism:publicationName`
+  (since 2026-12-12, LOD-AM/planning#70; before: `foaf:Person` and `fabio:Journal` resources)
 - `prism:doi`, `prism:startingPage`, `prism:endingPage`
 
 **Official**: http://purl.org/spar/fabio/

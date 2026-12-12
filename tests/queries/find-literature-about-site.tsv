@@ -1,2 +1,2 @@
-site	work	doi	year	title	authors
-https://w3id.org/lod-am/id/Arslantepe	https://doi.org/10.3406/paleo.2002.4745	10.3406/paleo.2002.4745	2002	"Chemical composition and lead isotopy of metal objects from the ""Royal"" Tomb and other related finds at Arslantepe, Eastern Anatolia"	Andreas Hauptmann; Sigrid Schmitt-Strecker; Friedrich Begemann; Alberto M Palmieri
+site	work	doi	year	title	authors	journal
+https://w3id.org/lod-am/id/Arslantepe	https://w3id.org/lod-am/id/pub/a19c5161-a91f-44de-9ea2-0cbd1c3b2560	10.3406/paleo.2002.4745	2002	"Chemical composition and lead isotopy of metal objects from the ""Royal"" Tomb and other related finds at Arslantepe, Eastern Anatolia"	Hauptmann, Andreas; Schmitt-Strecker, Sigrid; Begemann, Friedrich; Palmieri, Alberto M	Paléorient

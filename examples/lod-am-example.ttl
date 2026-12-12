@@ -10,6 +10,7 @@
 @prefix unit:      <http://qudt.org/vocab/unit#> .
 @prefix fabio:     <http://purl.org/spar/fabio/> .
 @prefix prism:     <http://prismstandard.org/namespaces/basic/2.0/> .
+@prefix dc:        <http://purl.org/dc/elements/1.1/> .
 @prefix dcterms:   <http://purl.org/dc/terms/> .
 @prefix foaf:      <http://xmlns.com/foaf/0.1/> .
 @prefix aat:       <http://vocab.getty.edu/aat/> .
@@ -106,7 +107,7 @@ wd:Q43 a crm:E53_Place ;
 :hoard a crm:E55_Type, skos:Concept ;
     skos:prefLabel "hoard"@en, "Hort"@de ;
     skos:closeMatch aat:300195474 ;                              # hoards (groupings)
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/a19c5161-a91f-44de-9ea2-0cbd1c3b2560> .
 
 # ----------------------------------------------------------------------------
 # PERIODS and TIME SPANs
@@ -135,7 +136,7 @@ wd:Q43 a crm:E53_Place ;
     crm:P41i_was_classified_by :assign_spearhead_1_type, :assign_spearhead_1_mat ;
     crm:P46_is_composed_of :spearhead_1_blade, :spearhead_1_tange ;
     crmarchaeo:AP21i_is_contained_in :Palace_Hoard ;   # CRMarchaeo 2.1.1: is contained in (range A2)
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/a19c5161-a91f-44de-9ea2-0cbd1c3b2560> .
 
 :spearhead_1_id a crm:E42_Identifier ;
     crm:P190_has_symbolic_content "T1 2*, y37" .
@@ -145,14 +146,14 @@ wd:Q43 a crm:E53_Place ;
     crm:P2_has_type :spearhead_blade ;
     crm:P45_consists_of aat:300241441 ;
     crm:P41i_was_classified_by :assign_spearhead_1_blade_type, :assign_spearhead_1_blade_mat ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/a19c5161-a91f-44de-9ea2-0cbd1c3b2560> .
 
 :spearhead_1_tange a crm:E22_Human-Made_Object ;
     rdfs:label "Spearhead 1, tang"@en ;
     crm:P2_has_type :spearhead_tange ;
     crm:P45_consists_of aat:300241441 ;
     crm:P41i_was_classified_by :assign_spearhead_1_tange_type, :assign_spearhead_1_tange_mat ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/a19c5161-a91f-44de-9ea2-0cbd1c3b2560> .
 
 :assign_spearhead_1_type a crm:E17_Type_Assignment ;
     crm:P41_classified :spearhead_1 ;
@@ -188,17 +189,17 @@ aat:300037118 a crm:E55_Type ;
 
 :spearhead_blade a crm:E55_Type ;
     skos:prefLabel "spearhead blade"@en ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/a19c5161-a91f-44de-9ea2-0cbd1c3b2560> .
 
 :spearhead_tange a crm:E55_Type ;
     skos:prefLabel "spearhead tang"@en ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/a19c5161-a91f-44de-9ea2-0cbd1c3b2560> .
 
 # A local phase of the source database, until it is in PeriodO (LOD-AM/ingest#17):
 # in its chronology system and part of its culture. Values as in the database.
 :arslantepe_periods a skos:ConceptScheme ;
     skos:prefLabel "Arslantepe periods"@en, "Arslantepe Stufen"@de ;
-    dcterms:source <https://w3id.org/lod-am/id/pub/vignola2019changes> .   # source of the chronology (owner, 2026-11-19)
+    dcterms:source <https://w3id.org/lod-am/id/pub/3296305b-ad2f-4365-afeb-6936ef7dc981> .   # source of the chronology (owner, 2026-11-19)
 
 :Arslantepe_VIA a crm:E4_Period ;
     rdfs:label "Arslantepe VIA"@en, "Arslantepe VIA"@de ;
@@ -237,7 +238,7 @@ aat:300037118 a crm:E55_Type ;
 :ARSL31A a afp:AFP_0000527, crm:E7_Activity ;  # afp: spectrometry (closest AFO match)
     dcterms:identifier "ARSL31A" ;
     rdfs:label "optical emission spectrometry with inductively-coupled plasma excitation (ICP Iris-AP)"@en ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/a19c5161-a91f-44de-9ea2-0cbd1c3b2560> ;
     crm:P14_carried_out_by :sapienza_lab ;
     afx:AFX_0000399 :sample_ARSL31A ;  # afx: has input
     afx:AFX_0000395 :Cu_measurement, :Ag_measurement, :As_measurement, :Ni_measurement, :Sb_measurement, :Pb_measurement, :Fe_measurement, :Zn_measurement, :Co_measurement, :Bi_measurement .
@@ -308,7 +309,7 @@ aat:300037118 a crm:E55_Type ;
     crm:P2_has_type :type_201 ;                # local typology type; AAT via its skos:broadMatch
     crm:P45_consists_of aat:300241441 ;        # <copper and copper alloy>
     crm:P53_has_former_or_current_location :Arslantepe_location ;   # found at the site, no feature known (#19)
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> .
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/a19c5161-a91f-44de-9ea2-0cbd1c3b2560> .
 
 # The local typology (LOD-AM/ingest#10): type 201 of the database, its group and class
 :type_201 a crm:E55_Type, skos:Concept ;
@@ -350,7 +351,7 @@ aat:300037058 a crm:E55_Type ;
 
 :ARSL18_pb a afp:AFP_0001427, crm:E7_Activity ;   # afp: mass spectrometry
     rdfs:label "Lead isotope analysis of dagger ARSL 18"@en ;
-    crm:P70i_is_documented_in <https://doi.org/10.3406/paleo.2002.4745> ;
+    crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/a19c5161-a91f-44de-9ea2-0cbd1c3b2560> ;
     afx:AFX_0000399 :sample_ARSL18 ;               # afx: has input
     afx:AFX_0000395 :ARSL18_pb207_206, :ARSL18_pb208_206, :ARSL18_pb204_206 .   # afx: has output
 
@@ -441,6 +442,7 @@ mardi:Q56805 a prov:SoftwareAgent .                      # R
     a schema:Statement , sio:SIO_000284 ;                # sio: hypothesis
     rdf:value "Illustrative hypothesis about the example analysis ARSL31A, based on the example run."^^xsd:string ;
     schema:about :ARSL31A ;
+    schema:about wd:Q637254 ;                            # topic: archaeometallurgy (Wikidata, planning#70)
     cito:citesAsEvidence :run_example .
 
 <https://w3id.org/np/RAexample-illustrative-not-a-real-nanopublication>
@@ -453,79 +455,46 @@ mardi:Q56805 a prov:SoftwareAgent .                      # R
 # LITERATURE (FaBiO + PRISM + Dublin Core)
 # ----------------------------------------------------------------------------
 
-# ============================================================================
-# Journal
-# ============================================================================
-:journal_paleorient a fabio:Journal ;
-    dcterms:title "Paléorient" .
+# Every publication is /id/pub/<uuid>, the uuid stored in the research database (LOD-AM/planning#70);
+# the uuids below are illustrative. A DOI is prism:doi, never the IRI. Authors and editors are one
+# string each, the journal a string: literature has no person or journal resources.
 
 # ============================================================================
-# Article
+# Article with a DOI
 # ============================================================================
-<https://doi.org/10.3406/paleo.2002.4745> a fabio:JournalArticle, crm:E31_Document ;
+<https://w3id.org/lod-am/id/pub/a19c5161-a91f-44de-9ea2-0cbd1c3b2560> a fabio:JournalArticle, crm:E31_Document ;
     dcterms:title "Chemical composition and lead isotopy of metal objects from the \"Royal\" Tomb and other related finds at Arslantepe, Eastern Anatolia" ;
+    dcterms:identifier "hauptmann2002chemical" ;           # citation key
+    dc:creator "Hauptmann, Andreas; Schmitt-Strecker, Sigrid; Begemann, Friedrich; Palmieri, Alberto M" ;
     fabio:hasPublicationYear "2002"^^xsd:gYear ;
     prism:doi "10.3406/paleo.2002.4745" ;
-    dcterms:description "Citation Key: hauptmann2002chemical. Publisher: JSTOR" ;
+    prism:publicationName "Paléorient" ;
     dcterms:publisher "JSTOR" ;
     prism:startingPage "43" ;
-    prism:endingPage "69" ;
-    dcterms:isPartOf :journal_paleorient ;
-    dcterms:creator :andreas_hauptmann, :sigrid_schmitt-strecker, :friedrich_begemann, :alberto_palmieri .
+    prism:endingPage "69" .
 
-# The source of a chronology system (dcterms:source above). No DOI, so the IRI is
-# /id/pub/<citation key>. Values as in the owner's public Zotero group; co-authors left out here.
-<https://w3id.org/lod-am/id/pub/vignola2019changes> a fabio:JournalArticle, crm:E31_Document ;
+# The source of a chronology system (dcterms:source above). No DOI. Values as in the owner's
+# public Zotero group; co-authors left out here.
+<https://w3id.org/lod-am/id/pub/3296305b-ad2f-4365-afeb-6936ef7dc981> a fabio:JournalArticle, crm:E31_Document ;
     dcterms:title "Changes in the Near Eastern chronology between the 5th and the 3rd millennium BC: New AMS 14C dates from Arslantepe (Turkey)" ;
-    fabio:hasPublicationYear "2019"^^xsd:gYear ;
     dcterms:identifier "vignola2019changes" ;
+    dc:creator "Vignola, C" ;
+    fabio:hasPublicationYear "2019"^^xsd:gYear ;
+    prism:publicationName "Nuclear Instruments and Methods in Physics Research Section B: Beam Interactions with Materials and Atoms" ;
     prism:startingPage "276" ;
-    prism:endingPage "282" ;
-    dcterms:isPartOf :journal_nimb ;
-    dcterms:creator :c_vignola .
-
-:journal_nimb a fabio:Journal ;
-    dcterms:title "Nuclear Instruments and Methods in Physics Research Section B: Beam Interactions with Materials and Atoms" .
-
-:c_vignola a foaf:Person ;
-    foaf:givenName "C" ;
-    foaf:familyName "Vignola" ;
-    foaf:name "C Vignola" .
+    prism:endingPage "282" .
 
 # A book chapter and its book (Zotero: bookSection; LOD-AM/ingest#12). Values as in the
-# owner's public Zotero group; authors left out here.
-<https://w3id.org/lod-am/id/pub/CourcierEtAl2017> a fabio:BookChapter, crm:E31_Document ;
+# owner's public Zotero group; authors and editors left out here.
+<https://w3id.org/lod-am/id/pub/7c15f3a9-e180-4954-ad44-7bdc5e2d61e3> a fabio:BookChapter, crm:E31_Document ;
     dcterms:title "Metallurgy Developments in Azerbaijan from the Neolithic to the Early Bronze Age: Recent archaeometallurgical research in the middle Kura River valley" ;
     dcterms:identifier "CourcierEtAl2017" ;                 # citation key
     fabio:hasPublicationYear "2017"^^xsd:gYear ;
     prism:startingPage "525" ;
     prism:endingPage "541" ;
     dcterms:publisher "Brepols" ;
-    dcterms:isPartOf <https://w3id.org/lod-am/id/pub/CourcierEtAl2017/book> .
+    dcterms:isPartOf <https://w3id.org/lod-am/id/pub/7c15f3a9-e180-4954-ad44-7bdc5e2d61e3/book> .
 
-<https://w3id.org/lod-am/id/pub/CourcierEtAl2017/book> a fabio:Book, crm:E31_Document ;
+<https://w3id.org/lod-am/id/pub/7c15f3a9-e180-4954-ad44-7bdc5e2d61e3/book> a fabio:Book, crm:E31_Document ;
     dcterms:title "Subartu XXXVIII - At the Northern Frontier of Near Eastern Archaeology: Recent research on Caucasia and Anatolia in the Bronse age" ;
     fabio:hasPublicationYear "2017"^^xsd:gYear .
-
-# ============================================================================
-# Authors (foaf:Person, linked via dcterms:creator)
-# ============================================================================
-:andreas_hauptmann a foaf:Person ;
-    foaf:givenName "Andreas" ;
-    foaf:familyName "Hauptmann" ;
-    foaf:name "Andreas Hauptmann" .
-
-:sigrid_schmitt-strecker a foaf:Person ;
-    foaf:givenName "Sigrid" ;
-    foaf:familyName "Schmitt-Strecker" ;
-    foaf:name "Sigrid Schmitt-Strecker" .
-
-:friedrich_begemann a foaf:Person ;
-    foaf:givenName "Friedrich" ;
-    foaf:familyName "Begemann" ;
-    foaf:name "Friedrich Begemann" .
-
-:alberto_palmieri a foaf:Person ;
-    foaf:givenName "Alberto M" ;
-    foaf:familyName "Palmieri" ;
-    foaf:name "Alberto M Palmieri" .

@@ -18,6 +18,8 @@
 @prefix qudt:    <http://qudt.org/schema/qudt#> .
 @prefix fabio:   <http://purl.org/spar/fabio/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dc:      <http://purl.org/dc/elements/1.1/> .
+@prefix prism:   <http://prismstandard.org/namespaces/basic/2.0/> .
 @prefix foaf:    <http://xmlns.com/foaf/0.1/> .
 @prefix prov:    <http://www.w3.org/ns/prov#> .
 @prefix schema:  <https://schema.org/> .
@@ -257,13 +259,28 @@ lodsh:NotDetectedShape a sh:NodeShape ;
             [ sh:class crm:E54_Dimension ] ) ;
     sh:message "A :not_detected measurement is also a crm:E54_Dimension, so crm:P2_has_type is within its domain (#21)." .
 
-# --- Literature ------------------------------------------------------------
+# --- Literature (LOD-AM/planning#70) ----------------------------------------------
+# Every publication is /id/pub/<uuid>, the uuid stored in the research database; a DOI is only
+# prism:doi, never the IRI. A chapter's book hangs below its chapter (<chapter>/book). Authors and
+# editors are one string each (DC 1.1, in the order of the publication) and the journal is a string:
+# literature has no person or journal resources.
 lodsh:PublicationShape a sh:NodeShape ;
     sh:targetClass fabio:JournalArticle, fabio:Book, fabio:BookChapter, fabio:Thesis, fabio:ConferencePaper ;
+    sh:nodeKind sh:IRI ;
+    sh:pattern "^https://w3id[.]org/lod-am/id/pub/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(/book)?$" ;
+    sh:message "A publication is https://w3id.org/lod-am/id/pub/<uuid> (a chapter's book <chapter>/book), with or without a DOI (prism:doi); planning#70." ;
     sh:property [ sh:path dcterms:title ; sh:minCount 1 ; sh:message "Publications need a dcterms:title." ] ;
     sh:property [ sh:path fabio:hasPublicationYear ; sh:maxCount 1 ; sh:datatype xsd:gYear ] ;
-    sh:property [ sh:path dcterms:creator ; sh:class foaf:Person ] ;
-    sh:property [ sh:path dcterms:contributor ; sh:class foaf:Person ] .
+    sh:property [ sh:path dc:creator ; sh:maxCount 1 ; sh:datatype xsd:string ;
+        sh:message "The authors are one string (dc:creator), in the order of the publication." ] ;
+    sh:property [ sh:path dc:contributor ; sh:maxCount 1 ; sh:datatype xsd:string ;
+        sh:message "The editors are one string (dc:contributor), in the order of the publication." ] ;
+    sh:property [ sh:path dcterms:creator ; sh:maxCount 0 ;
+        sh:message "Literature has no person resources: the authors are one string, dc:creator (planning#70)." ] ;
+    sh:property [ sh:path dcterms:contributor ; sh:maxCount 0 ;
+        sh:message "Literature has no person resources: the editors are one string, dc:contributor (planning#70)." ] ;
+    sh:property [ sh:path prism:publicationName ; sh:maxCount 1 ; sh:datatype xsd:string ;
+        sh:message "The journal is one string (prism:publicationName)." ] .
 
 lodsh:ChapterShape a sh:NodeShape ;
     sh:targetClass fabio:BookChapter ;
@@ -272,9 +289,14 @@ lodsh:ChapterShape a sh:NodeShape ;
 
 lodsh:ArticleShape a sh:NodeShape ;
     sh:targetClass fabio:JournalArticle ;
-    sh:property [ sh:path dcterms:title ; sh:minCount 1 ] ;
-    sh:property [ sh:path dcterms:creator ; sh:minCount 1 ; sh:class foaf:Person ] ;
-    sh:property [ sh:path fabio:hasPublicationYear ; sh:maxCount 1 ; sh:datatype xsd:gYear ] .
+    sh:property [ sh:path dc:creator ; sh:minCount 1 ; sh:message "An article names its authors (dc:creator)." ] ;
+    sh:property [ sh:path prism:publicationName ; sh:minCount 1 ; sh:severity sh:Warning ;
+        sh:message "An article should name its journal (prism:publicationName)." ] .
+
+lodsh:NoJournalShape a sh:NodeShape ;
+    sh:targetClass fabio:Journal ;
+    sh:property [ sh:path rdf:type ; sh:not [ sh:hasValue fabio:Journal ] ;
+        sh:message "Journals are no resources: the journal is a string on the article, prism:publicationName (planning#70)." ] .
 
 # --- Statistical analyses (PROV-O, LOD-AM/planning#48, #49, #50) -----------------
 # A run of an R analysis in LOD-AM/analyses: one input collection (the analysed records,
@@ -363,7 +385,9 @@ lodsh:StatementShape a sh:NodeShape ;
     sh:property [ sh:path rdf:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
         sh:message "A statement has exactly one text (rdf:value, a plain string)." ] ;
     sh:property [ sh:path schema:about ; sh:nodeKind sh:IRI ;
-        sh:message "schema:about points to IRIs (LOD-AM records by their w3id IRIs)." ] ;
+        sh:message "schema:about points to IRIs: LOD-AM records by their w3id IRIs, topics by Wikidata entity IRIs." ] ;
+    sh:property [ sh:path schema:about ; sh:not [ sh:pattern "^https?://(www[.])?lod-am[.]net/" ] ;
+        sh:message "schema:about names a record by its w3id IRI (https://w3id.org/lod-am/id/…), never by a page URL on lod-am.net (planning#70)." ] ;
     sh:property [ sh:path cito:citesAsEvidence ; sh:nodeKind sh:IRI ;
         sh:message "Evidence is an IRI (a record, or the version DOI of a run or release)." ] ;
     sh:property [ sh:path [ sh:inversePath npx:introduces ] ; sh:minCount 1 ; sh:maxCount 1 ;
@@ -386,7 +410,7 @@ lodsh:ConvertedIriShape a sh:NodeShape ;
         sh:select """
             SELECT DISTINCT ?this WHERE {
               { ?this ?p ?o } UNION { ?s ?p ?this }
-              FILTER(isIRI(?this) && REGEX(STR(?this), "^https://w3id[.]org/lod-am/id/(site|feature|find|analysis|period|culture|chronology|type|region|lab|person|journal|run)/"))
+              FILTER(isIRI(?this) && REGEX(STR(?this), "^https://w3id[.]org/lod-am/id/(site|feature|find|analysis|period|culture|chronology|type|region|lab|pub|run)/"))
             }""" ] ;
     sh:sparql [ a sh:SPARQLConstraint ;
         sh:message "Converted IRIs are https://w3id.org/lod-am/id/<kind>/<uuid> or .../<uuid>/<role> (lower-case uuid, role in snake_case), #20." ;

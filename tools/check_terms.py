@@ -53,6 +53,11 @@ FORBIDDEN = {
     "http://example.org/": "placeholder IRI; use https://w3id.org/lod-am/id/",
     "http://base/": "placeholder IRI; use https://w3id.org/lod-am/id/",
     "https://lod-am.net/id/": "old base IRI; LOD-AM's IRIs are https://w3id.org/lod-am/id/ (LOD-AM/planning#53)",
+    "http://lod-am.net/id/": "old base IRI; LOD-AM's IRIs are https://w3id.org/lod-am/id/ (LOD-AM/planning#53)",
+    "https://w3id.org/lod-am/id/person/": "no person resources for literature: authors are one string, dc:creator (LOD-AM/planning#70)",
+    "https://w3id.org/lod-am/id/journal/": "no journal resources: the journal is a string, prism:publicationName (LOD-AM/planning#70)",
+    "https://www.wikidata.org/wiki/": "Wikidata page URL; use the entity IRI http://www.wikidata.org/entity/Q…",
+    "http://www.wikidata.org/wiki/": "Wikidata page URL; use the entity IRI http://www.wikidata.org/entity/Q…",
     "http://data.ordnancesurvey.co.uk/ontology/geometry/": "osgeo: geometry; use GeoSPARQL geo:hasGeometry / geo:asWKT",
 }
 
