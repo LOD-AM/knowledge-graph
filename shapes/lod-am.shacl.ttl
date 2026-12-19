@@ -215,6 +215,12 @@ lodsh:PeriodMatchShape a sh:NodeShape ;
     sh:property [ sh:path [ sh:alternativePath ( skos:broadMatch skos:exactMatch ) ] ; sh:maxCount 0 ;
         sh:message "A phase matches PeriodO with skos:closeMatch only (owner, 2026-12-19)." ] .
 
+# A phase's remark (period.remarks; owner, 2026-12-19, LOD-AM/planning#74): one plain string, as the remarks of finds
+lodsh:PeriodNoteShape a sh:NodeShape ;
+    sh:targetClass crm:E4_Period ;
+    sh:property [ sh:path crm:P3_has_note ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ;
+        sh:message "A phase has at most one remark: crm:P3_has_note, a plain non-empty string (no language tag)." ] .
+
 # A chronology system names its source publication (owner, 2026-11-19; as PeriodO collections)
 lodsh:ChronologySystemShape a sh:NodeShape ;
     # the scheme of a phase (a local crm:E4_Period), and every converted /id/chronology/<uuid>

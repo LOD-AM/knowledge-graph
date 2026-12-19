@@ -1,2 +1,3 @@
-culture	phase	label	chronology	begin	end	periodo
-https://w3id.org/lod-am/id/northern_mesopotamian_late_chalcolithic	https://w3id.org/lod-am/id/Arslantepe_VIA	Arslantepe VIA	Arslantepe periods	-3350	-3000	http://n2t.net/ark:/99152/p0m64tdczcn
+culture	phase	label	chronology	begin	end	note	periodo
+https://w3id.org/lod-am/id/northern_mesopotamian_late_chalcolithic	https://w3id.org/lod-am/id/Arslantepe_VIA	Arslantepe VIA	Arslantepe periods	-3350	-3000		http://n2t.net/ark:/99152/p0m64tdczcn
+https://w3id.org/lod-am/id/petrovka_sintashta	https://w3id.org/lod-am/id/petrovka_sintashta_intermediate	Petrovka-Sintashta (intermediate phase)	after Molodin et al. 2014	-1880	-1770	Intermediate phase calculated by LOD-AM: the late third of Синташтинская (2010–1770 BC) and the early third of Петровская (1880–1740 BC), both after Molodin et al. 2014, Fig. 2.	

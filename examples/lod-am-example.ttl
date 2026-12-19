@@ -216,6 +216,28 @@ aat:300037118 a crm:E55_Type ;
     rdfs:label "Northern Mesopotamian Late Chalcolithic"@en, "Nordmesopotamisches Spätchalkolithikum"@de ;
     crm:P9_consists_of :Arslantepe_VIA .
 
+# A phase LOD-AM calculated (an intermediate phase of two cultures, owner's rule of 2026-12-17) says how in its remark
+# (crm:P3_has_note, the database's period.remarks; owner, 2026-12-19, LOD-AM/planning#74). Values as in the XRF series
+# proposals (LOD-AM/planning#74), chronology system 20 "after Molodin et al. 2014".
+:after_molodin2014 a skos:ConceptScheme ;
+    skos:prefLabel "after Molodin et al. 2014"@en, "nach Molodin et al. 2014"@de ;
+    dcterms:source <https://w3id.org/lod-am/id/pub/7166e746-6ff7-426c-8c70-b8148bf1452b> .
+
+:petrovka_sintashta_intermediate a crm:E4_Period ;
+    rdfs:label "Petrovka-Sintashta (intermediate phase)"@en, "Petrovka-Sintashta (Zwischenphase)"@de ;
+    skos:inScheme :after_molodin2014 ;
+    crm:P9i_forms_part_of :petrovka_sintashta ;
+    crm:P3_has_note "Intermediate phase calculated by LOD-AM: the late third of Синташтинская (2010–1770 BC) and the early third of Петровская (1880–1740 BC), both after Molodin et al. 2014, Fig. 2." ;
+    crm:P4_has_time-span :petrovka_sintashta_intermediate_time_span .
+
+:petrovka_sintashta_intermediate_time_span a crm:E52_Time-Span ;
+    crm:P79_beginning_is_qualified_by "-1880" ;
+    crm:P80_end_is_qualified_by "-1770" .
+
+:petrovka_sintashta a crm:E4_Period ;
+    rdfs:label "Petrovka-Sintashta"@en, "Petrovka-Sintashta"@de ;
+    crm:P9_consists_of :petrovka_sintashta_intermediate .
+
 # ----------------------------------------------------------------------------
 # SCIENTIFIC ANALYSIS (Allotrope Foundation Ontologies)
 # ----------------------------------------------------------------------------
@@ -484,6 +506,16 @@ mardi:Q56805 a prov:SoftwareAgent .                      # R
     prism:publicationName "Nuclear Instruments and Methods in Physics Research Section B: Beam Interactions with Materials and Atoms" ;
     prism:startingPage "276" ;
     prism:endingPage "282" .
+
+# The source of chronology system 20 (Zotero: the owner's public group).
+<https://w3id.org/lod-am/id/pub/7166e746-6ff7-426c-8c70-b8148bf1452b> a fabio:JournalArticle, crm:E31_Document ;
+    dcterms:title "Радиоуглеродная хронология культур эпохи бронзы Урала и юга Западной Сибири: принципы и подходы, достижения и проблемы" ;
+    dcterms:identifier "molodin2014radiouglerodnaya" ;
+    dc:creator "Молодин, Вячеслав Иванович; Епимахов, Андрей Владимирович; Марченко, Жанна Валерьевна" ;
+    fabio:hasPublicationYear "2014"^^xsd:gYear ;
+    prism:publicationName "Вестник Новосибирского государственного университета. Серия: История. Филология" ;
+    prism:startingPage "136" ;
+    prism:endingPage "167" .
 
 # A book chapter and its book (Zotero: bookSection; LOD-AM/ingest#12). Values as in the
 # owner's public Zotero group; authors and editors left out here.

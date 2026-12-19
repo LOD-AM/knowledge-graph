@@ -201,6 +201,10 @@ Types are `crm:E55_Type`, materials `crm:E57_Material`; both need a
     `skos:closeMatch` → its ARK `http://n2t.net/ark:/99152/p0…`, one per PeriodO period, the way local types
     match AAT (owner, 2026-12-19, LOD-AM/planning#74). Never `owl:sameAs`: that would merge PeriodO's
     statements with ours. A phase dated by two PeriodO periods (e.g. Middle Bronze Age 1 and 2) matches both.
+  - a phase's **remark** (the database's `period.remarks`, owner, 2026-12-19, LOD-AM/planning#74) is a
+    `crm:P3_has_note` on the phase, as the remarks of finds and analyses: one plain string, no language tag. It
+    says how the dates were derived where the source does not give them as they stand (e.g. an intermediate phase
+    calculated by LOD-AM from two ranges) or what limits them, and is shown on the phase's page.
   ```turtle
   :arslantepe_periods a skos:ConceptScheme ;
       skos:prefLabel "Arslantepe periods"@en ;
@@ -212,6 +216,13 @@ Types are `crm:E55_Type`, materials `crm:E57_Material`; both need a
       crm:P9i_forms_part_of :northern_mesopotamian_late_chalcolithic ;
       skos:closeMatch <http://n2t.net/ark:/99152/p0m64tdczcn> ;   # PeriodO: EAMENA "Chalcolithic, Late 5"
       crm:P4_has_time-span :Arslantepe_VIA_time_span .
+
+  :petrovka_sintashta_intermediate a crm:E4_Period ;
+      rdfs:label "Petrovka-Sintashta (intermediate phase)"@en ;
+      skos:inScheme :after_molodin2014 ;
+      crm:P9i_forms_part_of :petrovka_sintashta ;
+      crm:P3_has_note "Intermediate phase calculated by LOD-AM: the late third of …, both after Molodin et al. 2014, Fig. 2." ;
+      crm:P4_has_time-span :petrovka_sintashta_intermediate_time_span .
   ```
 
 ### Analytics
