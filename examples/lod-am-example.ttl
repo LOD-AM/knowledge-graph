@@ -531,3 +531,12 @@ mardi:Q56805 a prov:SoftwareAgent .                      # R
 <https://w3id.org/lod-am/id/pub/7c15f3a9-e180-4954-ad44-7bdc5e2d61e3/book> a fabio:Book, crm:E31_Document ;
     dcterms:title "Subartu XXXVIII - At the Northern Frontier of Near Eastern Archaeology: Recent research on Caucasia and Anatolia in the Bronse age" ;
     fabio:hasPublicationYear "2017"^^xsd:gYear .
+
+# An online database cited as a source (Zotero: dataset), here of the chronology system of the
+# EAMENA periods (LOD-AM/planning#74). Values as in the owner's public Zotero group; the uuid is
+# this example's own.
+<https://w3id.org/lod-am/id/pub/9fbe8bb2-b3b6-48f3-966f-196ffa9be536> a fabio:Dataset, crm:E31_Document ;
+    dcterms:title "EAMENA Database" ;
+    dcterms:identifier "eamena2021database" ;
+    dc:creator "University of Oxford; University of Southampton" ;
+    fabio:hasPublicationYear "2021"^^xsd:gYear .
