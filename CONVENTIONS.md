@@ -196,7 +196,11 @@ Types are `crm:E55_Type`, materials `crm:E57_Material`; both need a
   - a **culture** is an `E4_Period` too (`/id/culture/<uuid>`) that `crm:P9_consists_of` its
     phases; each phase `crm:P9i_forms_part_of` exactly one culture (both stated);
   - a context (feature, or site without a feature) `crm:P8i_witnessed` its **phase** only; the
-    culture follows from the phase.
+    culture follows from the phase;
+  - a phase that is, or is dated by, a **PeriodO period** (the database's `period.periodo_id`) carries
+    `skos:closeMatch` → its ARK `http://n2t.net/ark:/99152/p0…`, one per PeriodO period, the way local types
+    match AAT (owner, 2026-12-19, LOD-AM/planning#74). Never `owl:sameAs`: that would merge PeriodO's
+    statements with ours. A phase dated by two PeriodO periods (e.g. Middle Bronze Age 1 and 2) matches both.
   ```turtle
   :arslantepe_periods a skos:ConceptScheme ;
       skos:prefLabel "Arslantepe periods"@en ;
@@ -206,6 +210,7 @@ Types are `crm:E55_Type`, materials `crm:E57_Material`; both need a
       rdfs:label "Arslantepe VIA"@en ;
       skos:inScheme :arslantepe_periods ;                      # chronology system
       crm:P9i_forms_part_of :northern_mesopotamian_late_chalcolithic ;
+      skos:closeMatch <http://n2t.net/ark:/99152/p0m64tdczcn> ;   # PeriodO: EAMENA "Chalcolithic, Late 5"
       crm:P4_has_time-span :Arslantepe_VIA_time_span .
   ```
 

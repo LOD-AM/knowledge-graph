@@ -205,6 +205,7 @@ aat:300037118 a crm:E55_Type ;
     rdfs:label "Arslantepe VIA"@en, "Arslantepe VIA"@de ;
     skos:inScheme :arslantepe_periods ;
     crm:P9i_forms_part_of :northern_mesopotamian_late_chalcolithic ;
+    skos:closeMatch <http://n2t.net/ark:/99152/p0m64tdczcn> ;   # PeriodO: EAMENA "Chalcolithic, Late 5" (Northern Mesopotamia, -3300 to -3000)
     crm:P4_has_time-span :Arslantepe_VIA_time_span .
 
 :Arslantepe_VIA_time_span a crm:E52_Time-Span ;

@@ -1,10 +1,10 @@
-# The phases of a culture, with their chronology system and dates (LOD-AM/ingest#17).
+# The phases of a culture, with their chronology system, dates and PeriodO matches (LOD-AM/ingest#17, planning#74).
 PREFIX :     <https://w3id.org/lod-am/id/>
 PREFIX crm:  <http://www.cidoc-crm.org/cidoc-crm/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
-SELECT ?culture ?phase ?label ?chronology ?begin ?end WHERE {
+SELECT ?culture ?phase ?label ?chronology ?begin ?end (GROUP_CONCAT(STR(?pm); separator=" ") AS ?periodo) WHERE {
   VALUES ?culture { :northern_mesopotamian_late_chalcolithic }
   ?culture crm:P9_consists_of ?phase .
   ?phase rdfs:label ?label .
@@ -13,5 +13,7 @@ SELECT ?culture ?phase ?label ?chronology ?begin ?end WHERE {
   OPTIONAL { ?phase crm:P4_has_time-span ?ts .
              OPTIONAL { ?ts crm:P79_beginning_is_qualified_by ?begin }
              OPTIONAL { ?ts crm:P80_end_is_qualified_by ?end } }
+  OPTIONAL { ?phase skos:closeMatch ?pm }                         # PeriodO periods (owner, 2026-12-19)
 }
+GROUP BY ?culture ?phase ?label ?chronology ?begin ?end
 ORDER BY ?phase
