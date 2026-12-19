@@ -1,0 +1,9 @@
+# Must FAIL validation: a local phase matched to something that is not a PeriodO ARK, or with
+# skos:exactMatch (phases match PeriodO with skos:closeMatch only; owner, 2026-12-19, LOD-AM/planning#74).
+@prefix :     <https://w3id.org/lod-am/id/> .
+@prefix crm:  <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+:bad_phase a crm:E4_Period ;
+    skos:closeMatch <https://perio.do/en/p0m64tdczcn> ;
+    skos:exactMatch <http://n2t.net/ark:/99152/p0m64tdczcn> .

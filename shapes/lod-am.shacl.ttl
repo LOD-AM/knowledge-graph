@@ -122,7 +122,8 @@ lodsh:LocalTypeMatchShape a sh:NodeShape ;
     sh:target [ a sh:SPARQLTarget ; sh:select """
         PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
         SELECT DISTINCT ?this WHERE { ?this skos:closeMatch|skos:broadMatch ?m .
-          FILTER NOT EXISTS { ?this skos:inScheme <https://w3id.org/lod-am/id/topics> } }""" ] ;
+          FILTER NOT EXISTS { ?this skos:inScheme <https://w3id.org/lod-am/id/topics> }
+          FILTER NOT EXISTS { ?this a <http://www.cidoc-crm.org/cidoc-crm/E4_Period> } }""" ] ;
     sh:property [ sh:path [ sh:alternativePath ( skos:closeMatch skos:broadMatch ) ] ; sh:nodeKind sh:IRI ;
         sh:pattern "^http://vocab[.]getty[.]edu/aat/[0-9]+$" ;
         sh:message "Local types match AAT concepts: skos:closeMatch / skos:broadMatch → http://vocab.getty.edu/aat/<id> (#7)." ] .
@@ -201,6 +202,24 @@ lodsh:PhaseShape a sh:NodeShape ;
     sh:targetSubjectsOf crm:P9i_forms_part_of ;
     sh:property [ sh:path crm:P9i_forms_part_of ; sh:maxCount 1 ;
         sh:message "A phase is part of exactly one culture (crm:P9i_forms_part_of)." ] .
+
+# A local phase matches PeriodO periods (owner, 2026-12-19, LOD-AM/planning#74), as local types match AAT
+lodsh:PeriodMatchShape a sh:NodeShape ;
+    sh:target [ a sh:SPARQLTarget ; sh:select """
+        PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+        PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+        SELECT DISTINCT ?this WHERE { ?this a crm:E4_Period ; skos:closeMatch|skos:broadMatch|skos:exactMatch ?m }""" ] ;
+    sh:property [ sh:path skos:closeMatch ; sh:nodeKind sh:IRI ;
+        sh:pattern "^http://n2t[.]net/ark:/99152/p0[a-z0-9]{9}$" ;
+        sh:message "A phase matches PeriodO periods: skos:closeMatch → http://n2t.net/ark:/99152/p0… (one per period)." ] ;
+    sh:property [ sh:path [ sh:alternativePath ( skos:broadMatch skos:exactMatch ) ] ; sh:maxCount 0 ;
+        sh:message "A phase matches PeriodO with skos:closeMatch only (owner, 2026-12-19)." ] .
+
+# A phase's remark (period.remarks; owner, 2026-12-19, LOD-AM/planning#74): one plain string, as the remarks of finds
+lodsh:PeriodNoteShape a sh:NodeShape ;
+    sh:targetClass crm:E4_Period ;
+    sh:property [ sh:path crm:P3_has_note ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ;
+        sh:message "A phase has at most one remark: crm:P3_has_note, a plain non-empty string (no language tag)." ] .
 
 # A chronology system names its source publication (owner, 2026-11-19; as PeriodO collections)
 lodsh:ChronologySystemShape a sh:NodeShape ;

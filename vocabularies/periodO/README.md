@@ -21,5 +21,12 @@ into a local time-span so that queries don't depend on PeriodO being online:
 :Palace_Hoard crm:P8i_witnessed <http://n2t.net/ark:/99152/p03wskdnzgc> .
 ```
 
+A local phase of the research database that is, or is dated by, a PeriodO period keeps its own
+IRI and matches the PeriodO period (owner, 2026-12-19; CONVENTIONS "Local periods"):
+
+```turtle
+:Arslantepe_VIA skos:closeMatch <http://n2t.net/ark:/99152/p0m64tdczcn> .   # EAMENA "Chalcolithic, Late 5"
+```
+
 ## Deviations from Standard
-None. We use PeriodO as-is and add no periods of our own yet.
+None. We use PeriodO as-is; local phases match it with `skos:closeMatch`, never `owl:sameAs`.

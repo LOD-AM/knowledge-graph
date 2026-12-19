@@ -1,0 +1,7 @@
+# Must FAIL validation: a phase with two remarks, one of them language-tagged (a phase's remark is one plain
+# string, crm:P3_has_note; owner, 2026-12-19, LOD-AM/planning#74).
+@prefix :     <https://w3id.org/lod-am/id/> .
+@prefix crm:  <http://www.cidoc-crm.org/cidoc-crm/> .
+
+:bad_phase_note a crm:E4_Period ;
+    crm:P3_has_note "Intermediate phase calculated by LOD-AM."@en, "Zwischenphase, von LOD-AM berechnet." .
