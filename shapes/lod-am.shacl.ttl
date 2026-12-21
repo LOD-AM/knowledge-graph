@@ -267,10 +267,16 @@ lodsh:MeasurementShape a sh:NodeShape ;
     sh:property [ sh:path qudt:unit ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
         sh:message "Units are QUDT unit IRIs (e.g. unit:PERCENT), not strings." ] ;
     sh:property [ sh:path qudt:numericValue ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
+    sh:property [ sh:path afx:AFX_0000675 ; sh:maxCount 1 ; sh:datatype xsd:decimal ;   # maximum value exclusive ("<x")
+        sh:message "An upper limit is one xsd:decimal (planning#97)." ] ;
+    sh:property [ sh:path afx:AFX_0000676 ; sh:maxCount 1 ; sh:datatype xsd:decimal ;   # maximum value inclusive ("≤x")
+        sh:message "An upper limit is one xsd:decimal (planning#97)." ] ;
+    sh:property [ sh:path afx:AFX_0000331 ; sh:maxCount 0 ;
+        sh:message "Upper limits are afx:AFX_0000675 / AFX_0000676 on the measurement, no longer afx:AFX_0000331 with a node (planning#97)." ] ;
     sh:xone ( [ sh:path qudt:numericValue ; sh:minCount 1 ]
-              [ sh:path afx:AFX_0000331 ; sh:minCount 1 ]
+              [ sh:or ( [ sh:path afx:AFX_0000675 ; sh:minCount 1 ] [ sh:path afx:AFX_0000676 ; sh:minCount 1 ] ) ]
               [ sh:path crm:P2_has_type ; sh:hasValue :not_detected ] ) ;
-    sh:message "A measurement has exactly one of: a value (qudt:numericValue), only an upper limit (afx:AFX_0000331 maximum), or the type :not_detected (#21)." .
+    sh:message "A measurement has exactly one of: a value (qudt:numericValue), only an upper limit (afx:AFX_0000675 exclusive or AFX_0000676 inclusive), or the type :not_detected (#21)." .
 
 lodsh:NotDetectedShape a sh:NodeShape ;
     sh:targetSubjectsOf crm:P2_has_type ;

@@ -22,7 +22,7 @@ SELECT ?object ?part ?sample ?analysis ?lab ?element ?value ?max ?status ?unit W
   ?m afx:AFX_0002816 ?element ;                # quantifies
      qudt:unit ?unit .
   OPTIONAL { ?m qudt:numericValue ?value }
-  OPTIONAL { ?m afx:AFX_0000331/qudt:numericValue ?max }   # maximum
+  OPTIONAL { ?m afx:AFX_0000675|afx:AFX_0000676 ?max }     # maximum value exclusive ("<x") | inclusive ("≤x")
   OPTIONAL { ?m crm:P2_has_type ?status }                 # e.g. :not_detected
 }
 ORDER BY ?object ?element
