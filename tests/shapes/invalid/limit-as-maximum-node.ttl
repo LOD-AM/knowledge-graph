@@ -1,0 +1,14 @@
+# Must FAIL validation: the upper limit in the pattern before planning#97 (afx:AFX_0000331 maximum with a blank node);
+# it is afx:AFX_0000675 (exclusive) or afx:AFX_0000676 (inclusive) on the measurement now.
+@prefix :      <https://w3id.org/lod-am/id/> .
+@prefix afr:   <http://purl.allotrope.org/ontologies/result#> .
+@prefix afx:   <http://purl.allotrope.org/ontologies/property#> .
+@prefix qudt:  <http://qudt.org/schema/qudt#> .
+@prefix unit:  <http://qudt.org/vocab/unit#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix chebi: <http://purl.obolibrary.org/obo/CHEBI_> .
+
+:bad_measurement a afr:AFR_0002099 ;
+    afx:AFX_0002816 chebi:25016 ;
+    afx:AFX_0000331 [ qudt:numericValue "0.001"^^xsd:decimal ] ;
+    qudt:unit unit:PERCENT .

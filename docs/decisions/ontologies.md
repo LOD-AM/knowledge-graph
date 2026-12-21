@@ -56,7 +56,12 @@
 
 **Key classes/properties** (details: [ontologies/afo](../../ontologies/afo/README.md)):
 - `afr:AFR_0002099` (mass fraction, for wt %; *2026-11-15, #1*), `afr:AFR_0002036` (concentration, real concentrations only), `afp:AFP_0000527` (spectrometry), `afm:AFM_0001099` (chemical mixture, samples only)
-- `afx:AFX_0002816` (quantifies), `afx:AFX_0000331` (maximum)
+- `afx:AFX_0002816` (quantifies), `afx:AFX_0000675` / `afx:AFX_0000676` (maximum value exclusive / inclusive)
+  *Update 2026-12-21 (LOD-AM/planning#97):* upper limits ("<x", usually the detection limit; owner: "we should introduce a
+  "below the detection limit" value now") are these datatype properties on the measurement, instead of the object
+  property `afx:AFX_0000331` (maximum) with a blank node holding `qudt:numericValue`. The converter (Ontop) does not emit
+  a blank node's own triples, and a named node would need an IRI and a type of its own. AFO's exclusive/inclusive pair
+  also keeps "<" and "≤" apart.
 - values and units via QUDT: `qudt:numericValue`, `qudt:unit unit:PERCENT`
 
 **Official**: https://www.allotrope.org/ (namespaces `http://purl.allotrope.org/ontologies/...`)

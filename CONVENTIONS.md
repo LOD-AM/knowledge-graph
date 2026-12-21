@@ -266,9 +266,19 @@ Types are `crm:E55_Type`, materials `crm:E57_Material`; both need a
   Wikidata items (lead-204 `Q18883429`, -206 `Q18883438`, -207 `Q18883443`, -208 `Q16670466`):
   ChEBI has only lead-207 and AFO has no nuclides.
 
-Values reported only as an upper limit (`< 0.001 %`) use
-`afx:AFX_0000331 [ qudt:numericValue "0.001"^^xsd:decimal ]` *instead of*
-`qudt:numericValue`.
+Values reported only as an upper limit, usually the detection limit, carry the limit on the measurement *instead of*
+`qudt:numericValue` (LOD-AM/planning#97): `afx:AFX_0000675` (maximum value exclusive) for "< 0.001 %",
+`afx:AFX_0000676` (maximum value inclusive) for "≤ 0.001 %", an `xsd:decimal` in the measurement's unit:
+```turtle
+:Pb_measurement a afr:AFR_0002099 ;                     # mass fraction
+    afx:AFX_0002816 chebi:25016 ;                       # quantifies lead atom
+    afx:AFX_0000675 "0.001"^^xsd:decimal ;              # maximum value exclusive: printed "<0.001"
+    qudt:unit unit:PERCENT .
+```
+(Until 2026-12-21: `afx:AFX_0000331 [ qudt:numericValue … ]`, the object property *maximum* with a blank node; the
+converter cannot write a blank node with its value, and a named node would need a type and an IRI of its own.)
+A cell printed with another marker (main component, traces, "> 20", "~ 0.3") has no measurement: neither a value
+nor "not detected"; the marker stays in the analysis note.
 
 **Not detected** (#21): the element was looked for but not found, and no detection limit
 is known. Same measurement node, but no value; it carries the local type `:not_detected`
@@ -280,8 +290,8 @@ is known. Same measurement node, but no value; it carries the local type `:not_d
     crm:P2_has_type :not_detected ;
     qudt:unit unit:PERCENT .
 ```
-A measurement has **exactly one** of: `qudt:numericValue`, `afx:AFX_0000331` (maximum),
-or `crm:P2_has_type :not_detected`. An element that was *not analysed* gets no
+A measurement has **exactly one** of: `qudt:numericValue`, an upper limit (`afx:AFX_0000675` or
+`afx:AFX_0000676`), or `crm:P2_has_type :not_detected`. An element that was *not analysed* gets no
 measurement at all. Never write `0` for "not detected".
 
 ### Statistical analyses

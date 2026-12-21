@@ -1,0 +1,14 @@
+# Must FAIL validation: a measurement with a value and an upper limit (exactly one of them, planning#97).
+@prefix :      <https://w3id.org/lod-am/id/> .
+@prefix afr:   <http://purl.allotrope.org/ontologies/result#> .
+@prefix afx:   <http://purl.allotrope.org/ontologies/property#> .
+@prefix qudt:  <http://qudt.org/schema/qudt#> .
+@prefix unit:  <http://qudt.org/vocab/unit#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix chebi: <http://purl.obolibrary.org/obo/CHEBI_> .
+
+:bad_measurement a afr:AFR_0002099 ;
+    afx:AFX_0002816 chebi:25016 ;
+    qudt:numericValue "0.02"^^xsd:decimal ;
+    afx:AFX_0000675 "0.01"^^xsd:decimal ;
+    qudt:unit unit:PERCENT .
