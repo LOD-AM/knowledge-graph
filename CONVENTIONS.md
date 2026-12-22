@@ -106,6 +106,19 @@ Types are `crm:E55_Type`, materials `crm:E57_Material`; both need a
   `:old_identifier` (the number the source publication gives the find, database column
   `find_no_reported`; only where the source has one) and `:drawing_number` (the number of the
   drawing in the publication). Internal database ids are never published (LOD-AM/planning#27).
+- **Object name as reported** (LOD-AM/planning#108): the name the source publication prints for the
+  object, unchanged and in its language ("Нож", "Spear-head"; database column `find.type_as_reported`).
+  It is an `E41_Appellation` with `crm:P2_has_type :object_name_as_reported`, attached with
+  `crm:P1_is_identified_by`; at most one per find. It is not a type: `crm:P2_has_type` of the find
+  stays the LOD-AM typology, so a reader sees where the assigned type departs from the source. None
+  if the publication gives no name, or if it is not recorded yet.
+  ```turtle
+  :knife_356 crm:P2_has_type :type_201 ;                      # assigned by LOD-AM: dagger
+      crm:P1_is_identified_by :knife_356_object_name_as_reported .
+  :knife_356_object_name_as_reported a crm:E41_Appellation ;
+      crm:P2_has_type :object_name_as_reported ;
+      crm:P190_has_symbolic_content "Нож" .                   # as printed: knife
+  ```
 - Remarks of the source are a `crm:P3_has_note`. Labels name type, old identifier (if any) and
   site ("Flat axe, unspecified (no. 30-3, Arslantepe)", "Awl (Arslantepe)").
 ```turtle
@@ -497,6 +510,7 @@ scheme `:topics`, concepts `:topic_<name>`), used to tag blog posts on lod-am.ne
 | object without feature | `crm:P53_has_former_or_current_location` | the site's place (`E53_Place`) |
 | measurement "not detected" | `crm:P2_has_type` | `:not_detected` |
 | site | `crm:P1_is_identified_by` | `E41_Appellation` typed `:name_as_reported` |
+| object | `crm:P1_is_identified_by` | `E41_Appellation` typed `:object_name_as_reported` |
 | place | `crm:P2_has_type` | location certainty (`:location_uncertain`, `:location_vicinity`, `:location_area`) |
 | ratio | `afx:AFX_0002816` / `afx:AFX_0001550` | numerator / denominator nuclide |
 | run | `prov:used` | input collection (`prov:Collection`) |

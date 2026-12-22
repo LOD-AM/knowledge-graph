@@ -1,0 +1,15 @@
+# Finds with the type LOD-AM assigns and the name the publication prints for the object,
+# so the two can be compared. Only finds whose name as reported is recorded.
+PREFIX :     <https://w3id.org/lod-am/id/>
+PREFIX crm:  <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?object ?asReported ?type ?typeLabel WHERE {
+  ?object a crm:E22_Human-Made_Object ;
+          crm:P1_is_identified_by ?name ;
+          crm:P2_has_type ?type .
+  ?name crm:P2_has_type :object_name_as_reported ;
+        crm:P190_has_symbolic_content ?asReported .
+  OPTIONAL { ?type skos:prefLabel ?typeLabel . FILTER(LANG(?typeLabel) = "en") }
+}
+ORDER BY ?object

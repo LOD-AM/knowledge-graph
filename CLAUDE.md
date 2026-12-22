@@ -72,6 +72,8 @@ environment "LOD-AM" allows these hosts, and its setup script runs
   publication is `pub/<uuid>` (stored `literature.id_uuid`, DOI only `prism:doi`); authors/editors one string
   (`dc:creator`/`dc:contributor`), journal `prism:publicationName`; no `person/`/`journal/` IRIs (`make check`).
   Statements name topics by Wikidata entity IRIs in `schema:about`. Ingest, pipeline and website follow.
+- Object name as reported (planning#108, owner 2026-12-22): what the publication calls a find, as an `E41_Appellation` typed
+  `:object_name_as_reported` (CONVENTIONS "Converted finds"); the assigned type stays the only `P2_has_type`.
 - Known gaps: the Getty SPARQL
   endpoint is sometimes degraded (the converter then refuses to write).
 
