@@ -300,7 +300,7 @@ lodsh:NotDetectedShape a sh:NodeShape ;
 # editors are one string each (DC 1.1, in the order of the publication) and the journal is a string:
 # literature has no person or journal resources.
 lodsh:PublicationShape a sh:NodeShape ;
-    sh:targetClass fabio:JournalArticle, fabio:Book, fabio:BookChapter, fabio:Thesis, fabio:ConferencePaper, fabio:Dataset ;
+    sh:targetClass fabio:JournalArticle, fabio:Book, fabio:BookChapter, fabio:Thesis, fabio:ConferencePaper, fabio:Preprint, fabio:Dataset ;
     sh:nodeKind sh:IRI ;
     sh:pattern "^https://w3id[.]org/lod-am/id/pub/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(/book)?$" ;
     sh:message "A publication is https://w3id.org/lod-am/id/pub/<uuid> (a chapter's book <chapter>/book), with or without a DOI (prism:doi); planning#70." ;

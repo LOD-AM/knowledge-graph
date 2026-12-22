@@ -462,8 +462,10 @@ the database's `literature` table, matched by the citation key.
   `/id/pub/<uuid>/book`.
 - Class by Zotero item type: `journalArticle` → `fabio:JournalArticle`, `book` → `fabio:Book`,
   `bookSection` → `fabio:BookChapter` (`dcterms:isPartOf` its `fabio:Book`), `thesis` →
-  `fabio:Thesis`, `conferencePaper` → `fabio:ConferencePaper`, `dataset` → `fabio:Dataset` (an online
-  database cited as a source, e.g. of a chronology system); always also `crm:E31_Document`.
+  `fabio:Thesis`, `conferencePaper` → `fabio:ConferencePaper`, `preprint` → `fabio:Preprint` (a
+  preprint counts as a publication; owner, 2026-12-22, LOD-AM/planning#109), `dataset` →
+  `fabio:Dataset` (an online database cited as a source, e.g. of a chronology system); always also
+  `crm:E31_Document`.
 - `dcterms:title` (required), `dcterms:identifier` = the citation key, `fabio:hasPublicationYear`,
   `prism:doi`, `prism:startingPage` / `prism:endingPage` (else `prism:pageRange`), `prism:volume`,
   `prism:issueIdentifier`, `prism:isbn`, `dcterms:publisher` (a string, as in Zotero).
