@@ -199,6 +199,9 @@ Types are `crm:E55_Type`, materials `crm:E57_Material`; both need a
   is a feature of its own, without finds and without dating.
 - **Dating** a feature (or a site, when there is no real feature) uses the
   shortcut `crm:P8i_witnessed` → period. We don't model deposition events.
+  A context whose period is **not known** (the database's phase "unknown period") has no
+  `crm:P8i_witnessed` (owner, 2026-12-22, LOD-AM/planning#109): "unknown" is not a period, and as one it would say
+  that all undated finds belong to the same.
 - **Local periods** (until they are in PeriodO, LOD-AM/ingest#7), modelled the way PeriodO
   organises them (LOD-AM/ingest#17):
   - a **phase** is a `crm:E4_Period` (`/id/period/<uuid>`, labels en/de) with an `E52_Time-Span`
