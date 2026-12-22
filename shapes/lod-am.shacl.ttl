@@ -72,6 +72,16 @@ lodsh:ObjectShape a sh:NodeShape ;
     sh:property [ sh:path crm:P53_has_former_or_current_location ; sh:class crm:E53_Place ;
         sh:message "An object without a feature points to its site's place (crm:E53_Place), #19." ] .
 
+# The name the publication prints for the object (LOD-AM/planning#108); its content: AppellationShape
+lodsh:ObjectNameAsReportedShape a sh:NodeShape ;
+    sh:targetClass crm:E22_Human-Made_Object ;
+    sh:property [ sh:path crm:P1_is_identified_by ;
+        sh:qualifiedValueShape [ sh:path crm:P2_has_type ; sh:hasValue :object_name_as_reported ] ;
+        sh:qualifiedMaxCount 1 ;
+        sh:message "An object has at most one object name as reported." ] ;
+    sh:property [ sh:path crm:P2_has_type ; sh:not [ sh:hasValue :object_name_as_reported ] ;
+        sh:message "The object name as reported is an E41_Appellation (crm:P1_is_identified_by), not a type of the object." ] .
+
 # Find context (#19): a find is in a feature, or (no feature known) at its site's place.
 # Parts of an object (targets of crm:P46_is_composed_of) inherit the context of the whole.
 lodsh:FindContextShape a sh:NodeShape ;

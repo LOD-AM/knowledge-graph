@@ -1,0 +1,10 @@
+# Must FAIL validation: the kind of name used as the type of the object itself.
+@prefix :      <https://w3id.org/lod-am/id/> .
+@prefix crm:   <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+
+:object_name_as_reported a crm:E55_Type ; skos:prefLabel "object name as reported"@en .
+
+:typed_by_name a crm:E22_Human-Made_Object ; rdfs:label "Typed by its name"@en ;
+    crm:P2_has_type :object_name_as_reported .

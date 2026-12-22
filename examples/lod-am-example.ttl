@@ -334,6 +334,21 @@ aat:300037118 a crm:E55_Type ;
     crm:P53_has_former_or_current_location :Arslantepe_location ;   # found at the site, no feature known (#19)
     crm:P70i_is_documented_in <https://w3id.org/lod-am/id/pub/a19c5161-a91f-44de-9ea2-0cbd1c3b2560> .
 
+# A find whose publication uses another word than the assigned type (LOD-AM/planning#108): printed
+# "Нож" (knife), typed as a dagger by LOD-AM (Degtyareva & Kuzminykh 2022, Table 1, no. 58)
+:knife_356 a crm:E22_Human-Made_Object ;
+    rdfs:label "Flat dagger or dagger, unspecified (no. 356, Starokumlyakskoye)"@en ;
+    crm:P1_is_identified_by :knife_356_object_name_as_reported ;
+    crm:P2_has_type :type_201 ;
+    crm:P45_consists_of aat:300241441 ;
+    crm:P53_has_former_or_current_location :Starokumlyakskoye_location .
+
+:knife_356_object_name_as_reported a crm:E41_Appellation ;
+    crm:P2_has_type :object_name_as_reported ;            # data/vocab/finds.ttl
+    crm:P190_has_symbolic_content "Нож" .
+
+:Starokumlyakskoye_location a crm:E53_Place .
+
 # The local typology (LOD-AM/ingest#10): type 201 of the database, its group and class
 :type_201 a crm:E55_Type, skos:Concept ;
     skos:inScheme :typology ;
