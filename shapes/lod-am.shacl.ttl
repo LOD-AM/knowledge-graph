@@ -202,7 +202,7 @@ lodsh:IsotopeRatioShape a sh:NodeShape ;
     sh:property [ sh:path qudt:unit ; sh:maxCount 0 ;
         sh:message "Ratios are dimensionless: no qudt:unit." ] .
 
-# Phases and cultures (LOD-AM/ingest#17): contexts witness a phase, which is part of one culture
+# Phases and cultures (LOD-AM/ingest#17): contexts witness a phase, which is part of at most one culture
 lodsh:WitnessedPhaseShape a sh:NodeShape ;
     sh:targetObjectsOf crm:P8i_witnessed ;
     sh:property [ sh:path crm:P9_consists_of ; sh:maxCount 0 ;
@@ -211,7 +211,7 @@ lodsh:WitnessedPhaseShape a sh:NodeShape ;
 lodsh:PhaseShape a sh:NodeShape ;
     sh:targetSubjectsOf crm:P9i_forms_part_of ;
     sh:property [ sh:path crm:P9i_forms_part_of ; sh:maxCount 1 ;
-        sh:message "A phase is part of exactly one culture (crm:P9i_forms_part_of)." ] .
+        sh:message "A phase is part of at most one culture (crm:P9i_forms_part_of); none if it is not known." ] .
 
 # A local phase matches PeriodO periods (owner, 2026-12-19, LOD-AM/planning#74), as local types match AAT
 lodsh:PeriodMatchShape a sh:NodeShape ;
