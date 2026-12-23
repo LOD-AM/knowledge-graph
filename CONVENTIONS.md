@@ -210,9 +210,11 @@ Types are `crm:E55_Type`, materials `crm:E57_Material`; both need a
     collection per source) and names it with `dcterms:source` → the publication (owner,
     2026-11-19; PeriodO uses `dcterms:source` for a collection's source);
   - a **culture** is an `E4_Period` too (`/id/culture/<uuid>`) that `crm:P9_consists_of` its
-    phases; each phase `crm:P9i_forms_part_of` exactly one culture (both stated);
+    phases; each phase `crm:P9i_forms_part_of` at most one culture (both stated). A phase with years but no
+    known culture (e.g. "Early Bronze Age (Georgia), not dated closer") has none (owner, 2026-12-23): "unknown"
+    is not a culture, as it is not a period;
   - a context (feature, or site without a feature) `crm:P8i_witnessed` its **phase** only; the
-    culture follows from the phase;
+    culture, if known, follows from the phase;
   - a phase that is, or is dated by, a **PeriodO period** (the database's `period.periodo_id`) carries
     `skos:closeMatch` → its ARK `http://n2t.net/ark:/99152/p0…`, one per PeriodO period, the way local types
     match AAT (owner, 2026-12-19, LOD-AM/planning#74). Never `owl:sameAs`: that would merge PeriodO's

@@ -37,6 +37,9 @@ and type_id … take into consideration, that we want to get them into PeriodO l
   publication): PeriodO groups period definitions in one collection per source, so each
   chronology system can become one PeriodO collection, and the phase IRIs can later point to
   (or be replaced by) PeriodO ARKs.
+- A phase has at most one culture (owner, 2026-12-23): some phases of the database have years but no known culture,
+  because they are broad ranges ("Early Bronze Age (Georgia), not dated closer") or groups of imports. Such a phase
+  has no `P9i_forms_part_of`. A culture "unknown" would say that all of them belong together.
 
 ## Base IRI on w3id.org (2026-11-27, LOD-AM/planning#53)
 
