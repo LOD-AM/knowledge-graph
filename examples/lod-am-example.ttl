@@ -525,12 +525,28 @@ mardi:Q56805 a prov:SoftwareAgent .                      # R
 # The source of chronology system 20 (Zotero: the owner's public group).
 <https://w3id.org/lod-am/id/pub/7166e746-6ff7-426c-8c70-b8148bf1452b> a fabio:JournalArticle, crm:E31_Document ;
     dcterms:title "Радиоуглеродная хронология культур эпохи бронзы Урала и юга Западной Сибири: принципы и подходы, достижения и проблемы" ;
+    # translated for LOD-AM, so a label and not a title of the publication
+    rdfs:label "Radiocarbon chronology of the Bronze Age cultures of the Urals and the south of Western Siberia: principles and approaches, achievements and problems"@en ;
     dcterms:identifier "molodin2014radiouglerodnaya" ;
     dc:creator "Молодин, Вячеслав Иванович; Епимахов, Андрей Владимирович; Марченко, Жанна Валерьевна" ;
     fabio:hasPublicationYear "2014"^^xsd:gYear ;
     prism:publicationName "Вестник Новосибирского государственного университета. Серия: История. Филология" ;
     prism:startingPage "136" ;
     prism:endingPage "167" .
+
+# An article whose publisher gives an English title too (dcterms:alternative), registered with the DOI.
+# Values as in the owner's public Zotero group.
+<https://w3id.org/lod-am/id/pub/1f4eb72e-9aba-4bfa-bb2c-8fcb532636ba> a fabio:JournalArticle, crm:E31_Document ;
+    dcterms:title "Дольмены могильника Шушук. Спектральный анализ металла, хронология" ;
+    dcterms:alternative "Dolmens of the Shushuk burial ground. Metal spectral analysis, chronology"@en ;
+    dcterms:identifier "rezepkin2019dolmeny" ;
+    dc:creator "Резепкин, А. Д." ;
+    fabio:hasPublicationYear "2019"^^xsd:gYear ;
+    prism:doi "10.18384/2310-676X-2019-5-125-141" ;
+    prism:publicationName "Вестник Московского государственного областного университета. Серия: История и политические науки" ;
+    prism:issueIdentifier "5" ;
+    prism:startingPage "125" ;
+    prism:endingPage "141" .
 
 # A book chapter and its book (Zotero: bookSection; LOD-AM/ingest#12). Values as in the
 # owner's public Zotero group; authors and editors left out here.

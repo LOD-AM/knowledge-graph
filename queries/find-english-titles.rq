@@ -1,0 +1,16 @@
+# English titles of publications, and whether they are the publisher's own (dcterms:alternative) or a
+# translation made for LOD-AM (rdfs:label). The title as published is always dcterms:title.
+PREFIX rdfs:      <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX dcterms:   <http://purl.org/dc/terms/>
+PREFIX crm:       <http://www.cidoc-crm.org/cidoc-crm/>
+
+SELECT ?key ?title ?english ?source
+WHERE {
+  ?work a crm:E31_Document ;
+        dcterms:identifier ?key ;
+        dcterms:title ?title .
+  { ?work dcterms:alternative ?english . BIND("publisher" AS ?source) }
+  UNION
+  { ?work rdfs:label ?english . BIND("translation" AS ?source) }
+}
+ORDER BY ?key

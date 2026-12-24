@@ -305,6 +305,11 @@ lodsh:PublicationShape a sh:NodeShape ;
     sh:pattern "^https://w3id[.]org/lod-am/id/pub/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(/book)?$" ;
     sh:message "A publication is https://w3id.org/lod-am/id/pub/<uuid> (a chapter's book <chapter>/book), with or without a DOI (prism:doi); planning#70." ;
     sh:property [ sh:path dcterms:title ; sh:minCount 1 ; sh:message "Publications need a dcterms:title." ] ;
+    # One English title at most: the publisher's own (dcterms:alternative) or a translation (rdfs:label)
+    sh:property [ sh:path dcterms:alternative ; sh:maxCount 1 ; sh:languageIn ( "en" ) ; sh:minLength 1 ;
+        sh:message "dcterms:alternative is the publisher's own English title: one, tagged @en." ] ;
+    sh:property [ sh:path rdfs:label ; sh:maxCount 1 ; sh:languageIn ( "en" ) ; sh:minLength 1 ;
+        sh:message "rdfs:label of a publication is the English translation of its title made for LOD-AM: one, tagged @en." ] ;
     sh:property [ sh:path fabio:hasPublicationYear ; sh:maxCount 1 ; sh:datatype xsd:gYear ] ;
     sh:property [ sh:path dc:creator ; sh:maxCount 1 ; sh:datatype xsd:string ;
         sh:message "The authors are one string (dc:creator), in the order of the publication." ] ;
@@ -316,6 +321,11 @@ lodsh:PublicationShape a sh:NodeShape ;
         sh:message "Literature has no person resources: the editors are one string, dc:contributor (planning#70)." ] ;
     sh:property [ sh:path prism:publicationName ; sh:maxCount 1 ; sh:datatype xsd:string ;
         sh:message "The journal is one string (prism:publicationName)." ] .
+
+lodsh:OneEnglishTitleShape a sh:NodeShape ;
+    sh:targetSubjectsOf dcterms:alternative ;
+    sh:property [ sh:path rdfs:label ; sh:maxCount 0 ;
+        sh:message "The publisher's own English title (dcterms:alternative) replaces the translation (rdfs:label): never both." ] .
 
 lodsh:ChapterShape a sh:NodeShape ;
     sh:targetClass fabio:BookChapter ;

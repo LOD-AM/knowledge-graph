@@ -11,6 +11,7 @@ other SPAR ontologies. `make check` rejects FaBiO terms that don't exist.
 | `fabio:JournalArticle`, `fabio:Book`, `fabio:BookChapter`, … (+ `crm:E31_Document`) | publications, IRI `/id/pub/<uuid>` |
 | `fabio:hasPublicationYear` (`xsd:gYear`) | year |
 | `dcterms:title`, `dcterms:publisher`, `dcterms:identifier` | title, publisher, citation key |
+| `dcterms:alternative`, `rdfs:label` (`@en`) | English title: the publisher's own, or a translation made for LOD-AM |
 | `dc:creator`, `dc:contributor` (DC 1.1) | authors, editors: one string each, in order |
 | `prism:publicationName` | the journal, as text |
 | `prism:doi`, `prism:startingPage`, `prism:endingPage` | DOI (a value, not the IRI), pages |
