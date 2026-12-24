@@ -68,7 +68,7 @@ Main resources carry a language-tagged `rdfs:label`: objects, features, sites,
 samples, analyses and groups. English (`@en`) should always be there (warning
 if missing); add other languages as they exist (`@de`, `@ru`). Types and
 materials use `skos:prefLabel`, persons `foaf:name`, publications
-`dcterms:title`. Helper nodes (identifiers, type assignments, time-spans,
+`dcterms:title` (and, translated, an English `rdfs:label`: see Literature). Helper nodes (identifiers, type assignments, time-spans,
 sampling events, measurements, geometries) need no label: the website names
 them from their context.
 
@@ -474,6 +474,16 @@ the database's `literature` table, matched by the citation key.
 - `dcterms:title` (required), `dcterms:identifier` = the citation key, `fabio:hasPublicationYear`,
   `prism:doi`, `prism:startingPage` / `prism:endingPage` (else `prism:pageRange`), `prism:volume`,
   `prism:issueIdentifier`, `prism:isbn`, `dcterms:publisher` (a string, as in Zotero).
+- **English titles** (owner, 2026-12-24): `dcterms:title` is the title as published, in its own language and
+  script, and never replaced. A publication whose title is in Cyrillic or Georgian script also gets one English title,
+  tagged `@en`, whose property says where it comes from:
+  - `dcterms:alternative`: the **publisher's own** English title (printed in the publication or registered with
+    its DOI), capitals set in sentence case.
+  - `rdfs:label`: a **translation made for LOD-AM**, a label like that of the other records and not a title of the
+    publication. Never both: when the publisher's title turns up, it replaces the translation.
+  Stored in Zotero's field "Extra", one line each: `English title: …` (publisher) and
+  `English title (translated for LOD-AM): …`. A line that still says `(translated for LOD-AM, please check)` has not
+  been checked by the owner and is not converted. Query: `queries/find-english-titles.rq`.
 - **Authors and editors are text** (owner, 2026-12-12, planning#70): authors `dc:creator`, editors
   `dc:contributor` (of a chapter: on its book), Dublin Core 1.1, **one string each** in Zotero's order:
   `Family, Given; Family, Given` (a name Zotero keeps in one field as it is). Zotero's "others" becomes

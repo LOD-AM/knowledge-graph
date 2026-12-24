@@ -89,6 +89,10 @@
 - `dcterms:title`; authors as one string `dc:creator`, the journal as text `prism:publicationName`
   (since 2026-12-12, LOD-AM/planning#70; before: `foaf:Person` and `fabio:Journal` resources)
 - `prism:doi`, `prism:startingPage`, `prism:endingPage`
+- English titles for titles in Cyrillic or Georgian script (owner, 2026-12-24): `dcterms:alternative` for the publisher's
+  own, `rdfs:label` for a translation made for LOD-AM. Why two properties: the publication's own words and ours must
+  stay apart, as with names as reported and labels elsewhere in the model. A second `dcterms:title` would make a
+  translation look like a published title and return two rows wherever a query asks for the title.
 
 **Official**: http://purl.org/spar/fabio/
 
