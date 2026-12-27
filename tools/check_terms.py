@@ -113,12 +113,12 @@ def check_file(path, crm, afo, fabio, canonical, chebi, wikidata, mardi):
     except Exception as e:  # noqa: BLE001 - report any parser error
         return [f"does not parse: {e}"]
 
-    text = path.read_text(encoding="utf-8")
-    for prefix, ns in canonical.items():
-        decl = f"@prefix {prefix}:"
-        for line in text.splitlines():
-            if line.strip().startswith(decl) and f"<{ns}>" not in line:
-                errors.append(f"prefix '{prefix}:' must be <{ns}>")
+    with path.open(encoding="utf-8") as text:   # line by line: the full graph of LOD-AM/pipeline is a file of > 100 MB
+        for line in text:
+            m = re.match(r"\s*@prefix ([\w-]*):", line)
+            ns = m and canonical.get(m.group(1))
+            if ns and f"<{ns}>" not in line:
+                errors.append(f"prefix '{m.group(1)}:' must be <{ns}>")
 
     terms = set()
     for s, p, o in g:
