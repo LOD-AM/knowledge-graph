@@ -268,7 +268,9 @@ lodsh:SampleTakingShape a sh:NodeShape ;
 lodsh:SampleShape a sh:NodeShape ;
     sh:targetClass crmsci:S13_Sample ;
     sh:property [ sh:path [ sh:inversePath crmsci:O5_removed ] ; sh:minCount 1 ;
-        sh:message "Every sample comes from a sampling event (crmsci:S2_Sample_Taking ... crmsci:O5_removed), #2." ] .
+        sh:message "Every sample comes from a sampling event (crmsci:S2_Sample_Taking ... crmsci:O5_removed), #2." ] ;
+    sh:property [ sh:path crm:P2_has_type ; sh:maxCount 1 ; sh:in ( :measured_surface :measured_corrosion ) ;
+        sh:message "A sample's only type is what was measured instead of the metal, :measured_surface or :measured_corrosion (planning#128)." ] .
 
 lodsh:MeasurementShape a sh:NodeShape ;
     sh:targetClass afr:AFR_0002036 , afr:AFR_0002099 ;   # concentration (real concentrations only), mass fraction (wt %)

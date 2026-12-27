@@ -74,6 +74,8 @@ environment "LOD-AM" allows these hosts, and its setup script runs
   Statements name topics by Wikidata entity IRIs in `schema:about`. Ingest, pipeline and website follow.
 - Object name as reported (planning#108, owner 2026-12-22): what the publication calls a find, as an `E41_Appellation` typed
   `:object_name_as_reported` (CONVENTIONS "Converted finds"); the assigned type stays the only `P2_has_type`.
+- Surface and corrosion measurements (planning#128, owner 2026-12-27): local type on the sample (`data/vocab/measured-material.ttl`,
+  CONVENTIONS "Analytics"); metal has none. Still open: an AAT match, once Getty's search works again.
 - Known gaps: the Getty SPARQL
   endpoint is sometimes degraded (the converter then refuses to write).
 

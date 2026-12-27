@@ -273,6 +273,17 @@ Types are `crm:E55_Type`, materials `crm:E57_Material`; both need a
   `afr:AFR_0002036` (concentration) is only for real concentrations (e.g. ppm in solution).
 - Objects are not typed with an AFO material class; `afm:AFM_0001099` (chemical
   mixture) is on the sample. The object's material is `crm:P45_consists_of`.
+- **Surface and corrosion** (LOD-AM/planning#128, owner 2026-12-27): a measurement that doesn't give the composition of
+  the metal says so on its sample, with a local type (`data/vocab/measured-material.ttl`):
+  ```turtle
+  :sample_knife_356_surface a crmsci:S13_Sample, afm:AFM_0001099 ;
+      rdfs:label "Sample from Flat dagger …"@en ;
+      crm:P2_has_type :measured_surface .
+  ```
+  `:measured_surface` = measured on the uncleaned, corroded, tinned or enriched surface (most portable XRF in museums);
+  `:measured_corrosion` = the corrosion product itself, or an object corroded through. At most one of them. A sample without
+  a type is metal, or the publication doesn't say. Whoever compares compositions leaves both out
+  (`queries/find-metal-compositions.rq`).
 - **Lead isotope ratios** (mass spectrometry `afp:AFP_0001427`):
   ```turtle
   :ARSL18_pb207_206 a afr:AFR_0002368 ;     # analyte molar ratio
