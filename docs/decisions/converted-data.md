@@ -17,6 +17,10 @@ in LOD-AM/ingest. The patterns are in [CONVENTIONS.md](../../CONVENTIONS.md).
   measurement out would make "not detected" indistinguishable from "not analysed". The node is
   also a `crm:E54_Dimension` so that `crm:P2_has_type` stays within its CRM domain; measured
   values don't get a CRM class yet (that belongs to #17, the CRM ↔ AFO mapping).
+- **Surface and corrosion (LOD-AM/planning#128, owner 2026-12-27): a local type on the sample.** What was measured is a
+  property of the sample, not of the object (its metal is what `P45` says) nor of each value. Metal gets no type, so
+  released data don't change. Not chosen: leaving such analyses out, a remark only (queries don't see it), and a separate
+  class of analysis (AFO's classes say how something was measured, not what). An AAT match is still open: Getty's search was down on 2026-12-27.
 
 ## Site names and location certainty (2026-11-16, LOD-AM/ingest#31)
 

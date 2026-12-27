@@ -1,0 +1,9 @@
+# Must FAIL validation: a sample is surface or corrosion, not both.
+@prefix :       <https://w3id.org/lod-am/id/> .
+@prefix crmsci: <http://www.cidoc-crm.org/extensions/crmsci/> .
+@prefix crm:    <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+
+:two_sampling a crmsci:S2_Sample_Taking ; crmsci:O3_sampled_from :some_object ; crmsci:O5_removed :two_sample .
+:two_sample a crmsci:S13_Sample ; rdfs:label "Sample of two kinds"@en ;
+    crm:P2_has_type :measured_surface, :measured_corrosion .

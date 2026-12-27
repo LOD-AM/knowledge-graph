@@ -12,6 +12,8 @@ also A2), #8 GeoSPARQL, #12 labels on main resources, #14 lead isotope ratios.
 Decided on 2026-11-16: #19 finds without a feature (`P53` → the site's place), #20 typed
 IRIs from `id_uuid`, #21 "not detected" (local type `:not_detected`), #7 feature types
 (local SKOS scheme from the database with AAT matches; LOD-AM/ingest#8).
+Decided on 2026-12-27: surface and corrosion measurements (local type on the sample; LOD-AM/planning#128); an AAT match for
+`:measured_surface` and `:measured_corrosion` still has to be looked up.
 Decided on 2026-11-27: base IRI on w3id.org (LOD-AM/planning#53, `docs/decisions/converted-data.md`).
 
 1. [#17](https://github.com/LOD-AM/knowledge-graph/issues/17) **Formal CRM ↔ AFO mapping** (from #9): about 1½–2 days, when other

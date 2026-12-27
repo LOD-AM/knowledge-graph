@@ -1,0 +1,21 @@
+# Arsenic of the metal only: analyses of a surface or of corrosion are left out
+# (LOD-AM/planning#128). They are told by the type of the sample; a sample without a type is
+# metal, as far as the publication says. For another element, change the ChEBI id.
+PREFIX :       <https://w3id.org/lod-am/id/>
+PREFIX obo:    <http://purl.obolibrary.org/obo/>
+PREFIX crm:    <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX crmsci: <http://www.cidoc-crm.org/extensions/crmsci/>
+PREFIX afx:    <http://purl.allotrope.org/ontologies/property#>
+PREFIX qudt:   <http://qudt.org/schema/qudt#>
+
+SELECT ?sampled ?analysis ?value WHERE {
+  ?sampling crmsci:O3_sampled_from ?sampled ;
+            crmsci:O5_removed ?sample .
+  ?analysis afx:AFX_0000399 ?sample ;          # has input
+            afx:AFX_0000395 ?m .               # has output
+  ?m afx:AFX_0002816 obo:CHEBI_27563 ;         # quantifies arsenic atom
+     qudt:numericValue ?value .
+  FILTER NOT EXISTS { ?sample crm:P2_has_type ?material .
+                      VALUES ?material { :measured_surface :measured_corrosion } }
+}
+ORDER BY ?sampled ?analysis

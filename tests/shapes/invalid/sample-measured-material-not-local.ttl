@@ -1,0 +1,9 @@
+# Must FAIL validation: the kind of measured material is a local term, not an AAT material.
+@prefix :       <https://w3id.org/lod-am/id/> .
+@prefix crmsci: <http://www.cidoc-crm.org/extensions/crmsci/> .
+@prefix crm:    <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+
+:aat_sampling a crmsci:S2_Sample_Taking ; crmsci:O3_sampled_from :some_object ; crmsci:O5_removed :aat_sample .
+:aat_sample a crmsci:S13_Sample ; rdfs:label "Sample with an AAT material"@en ;
+    crm:P2_has_type <http://vocab.getty.edu/aat/300241441> .
